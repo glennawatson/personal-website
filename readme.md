@@ -8,7 +8,6 @@ The source for [glennwatson.net](https://www.glennwatson.net), built with [NuStr
 
 - `docs/` holds the pages, articles (`docs/posts/`), images, and the brand stylesheet and script.
 - `build/` is the site builder.
-- `tools/DeployToNetlify.cs` uploads the built site to Netlify.
 - `drafts/` holds articles that are not published.
 
 ## Build and preview
@@ -35,5 +34,3 @@ Published: YYYY-MM-DD
 Tags: First tag, Second tag
 ---
 ```
-
-Pushing to `main` builds the site and deploys it to Netlify.
