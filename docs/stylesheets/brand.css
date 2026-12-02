@@ -1,0 +1,728 @@
+/* glennwatson.net brand layer over the NuStreamDocs Material 3 theme. */
+
+/* ----- Brand tokens: GitHub-dark blue and orange, matching the GitHub profile. ----- */
+:root,
+[data-md-color-scheme="default"] {
+    --gw-blue: #0969da;
+    --gw-sky: #0598bc;
+    --gw-violet: #8250df;
+    --gw-orange: #bc4c00;
+    --gw-bg: #f6f8fa;
+    --gw-glass: rgb(255 255 255 / 72%);
+    --gw-glass-strong: rgb(255 255 255 / 88%);
+    --gw-line: rgb(31 35 40 / 12%);
+    --gw-glow: rgb(9 105 218 / 18%);
+    --gw-grid: rgb(31 35 40 / 5%);
+    --md-sys-color-primary: #0969da;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #ddf4ff;
+    --md-sys-color-on-primary-container: #0a3069;
+    --md-sys-color-secondary-container: #ddf4ff;
+    --md-sys-color-on-secondary-container: #0a3069;
+    --md-sys-color-tertiary: #bc4c00;
+    --md-sys-color-surface: #f6f8fa;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #ffffff;
+    --md-sys-color-surface-container: #ffffff;
+    --md-sys-color-surface-container-high: #eaeef2;
+    --md-sys-color-surface-container-highest: #d0d7de;
+    --md-sys-color-on-surface: #1f2328;
+    --md-sys-color-on-surface-variant: #59636e;
+    --md-sys-color-outline: #8c959f;
+    --md-sys-color-outline-variant: #d0d7de;
+}
+
+[data-md-color-scheme="slate"] {
+    --gw-blue: #58a6ff;
+    --gw-sky: #4cc2ff;
+    --gw-violet: #bc8cff;
+    --gw-orange: #ffa657;
+    --gw-bg: #0d1117;
+    --gw-glass: rgb(22 27 34 / 62%);
+    --gw-glass-strong: rgb(22 27 34 / 82%);
+    --gw-line: rgb(240 246 252 / 10%);
+    --gw-glow: rgb(88 166 255 / 22%);
+    --gw-grid: rgb(240 246 252 / 4%);
+    --md-sys-color-primary: #58a6ff;
+    --md-sys-color-on-primary: #0d1117;
+    --md-sys-color-primary-container: #0c2d6b;
+    --md-sys-color-on-primary-container: #cae8ff;
+    --md-sys-color-secondary-container: #12263f;
+    --md-sys-color-on-secondary-container: #cae8ff;
+    --md-sys-color-tertiary: #ffa657;
+    --md-sys-color-surface: #0d1117;
+    --md-sys-color-surface-dim: #0d1117;
+    --md-sys-color-surface-bright: #21262d;
+    --md-sys-color-surface-container-lowest: #010409;
+    --md-sys-color-surface-container-low: #161b22;
+    --md-sys-color-surface-container: #161b22;
+    --md-sys-color-surface-container-high: #21262d;
+    --md-sys-color-surface-container-highest: #30363d;
+    --md-sys-color-on-surface: #e6edf3;
+    --md-sys-color-on-surface-variant: #9198a1;
+    --md-sys-color-outline: #6e7681;
+    --md-sys-color-outline-variant: #30363d;
+}
+
+:root {
+    --gw-gradient: linear-gradient(120deg, var(--gw-blue), var(--gw-violet) 55%, var(--gw-orange));
+    --gw-radius: 20px;
+    --md-text-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --md-code-font: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ----- Page background: a soft aurora over a faint engineering grid. ----- */
+body {
+    background: var(--gw-bg);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(48rem 32rem at 12% -8%, color-mix(in srgb, var(--gw-blue) 26%, transparent), transparent 70%),
+        radial-gradient(40rem 30rem at 92% 4%, color-mix(in srgb, var(--gw-violet) 22%, transparent), transparent 70%),
+        radial-gradient(36rem 28rem at 70% 108%, color-mix(in srgb, var(--gw-orange) 14%, transparent), transparent 70%),
+        linear-gradient(var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(90deg, var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px;
+    animation: gw-aurora 24s ease-in-out infinite alternate;
+}
+
+@keyframes gw-aurora {
+    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+    to { background-position: 6rem 3rem, -5rem 4rem, -4rem -3rem, 0 0, 0 0; }
+}
+
+.md-container,
+.md-main {
+    background: transparent;
+}
+
+/* ----- Glass header and pill tabs. ----- */
+.md-header {
+    background: var(--gw-glass);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    box-shadow: none;
+    border-bottom: 1px solid var(--gw-line);
+}
+
+.md-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--gw-gradient);
+    opacity: 0.55;
+}
+
+.md-logo img {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 3.5px var(--gw-blue);
+}
+
+/* The site has no search index, so the theme's search trigger would open an empty dialog. */
+.md-search {
+    display: none;
+}
+
+.md-header__title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.md-tabs {
+    background: var(--gw-glass-strong);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gw-line);
+}
+
+.md-tabs__list {
+    padding: 0.45rem 0.5rem;
+    gap: 0.35rem;
+}
+
+.md-tabs__link {
+    min-height: 2.25rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.md-tabs__link:hover {
+    background: var(--md-sys-color-surface-container-high);
+}
+
+.md-tabs__item--active > .md-tabs__link {
+    color: var(--md-sys-color-on-surface);
+    border-color: var(--gw-line);
+    background: color-mix(in srgb, var(--gw-blue) 14%, transparent);
+}
+
+/* ----- Typography. ----- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+    letter-spacing: -0.02em;
+}
+
+.md-typeset h1 {
+    font-weight: 700;
+}
+
+.md-typeset a {
+    color: var(--gw-blue);
+    text-underline-offset: 0.18em;
+}
+
+.md-typeset .gw-gradient-text {
+    background: var(--gw-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ----- Buttons. ----- */
+.md-typeset .md-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid var(--gw-line);
+    border-radius: 999px;
+    background: var(--gw-glass);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset .md-button:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--gw-blue) 60%, transparent);
+    box-shadow: 0 10px 30px -12px var(--gw-glow);
+    text-decoration: none;
+}
+
+.md-typeset .md-button--primary {
+    border-color: transparent;
+    background: var(--gw-gradient);
+    color: #fff;
+    box-shadow: 0 10px 30px -10px var(--gw-glow);
+}
+
+.md-typeset .md-button--primary:hover {
+    color: #fff;
+    box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--gw-violet) 60%, transparent);
+}
+
+/* ----- Landing page. ----- */
+.gw-landing {
+    max-width: 72rem;
+    margin: 0 auto;
+}
+
+.md-typeset .gw-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 3.5rem 0 2.5rem;
+}
+
+@media screen and (min-width: 60em) {
+    .md-typeset .gw-hero {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        padding: 5rem 0 3.5rem;
+    }
+}
+
+.md-typeset .gw-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+    border: 1px solid var(--gw-line);
+    border-radius: 999px;
+    background: var(--gw-glass);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.85rem;
+    backdrop-filter: blur(8px);
+}
+
+.md-typeset .gw-eyebrow strong {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--gw-gradient);
+    color: #fff;
+    font-weight: 600;
+}
+
+.md-typeset .gw-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+}
+
+.md-typeset .gw-hero .gw-lede {
+    max-width: 38rem;
+    margin: 0 0 1.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+}
+
+.md-typeset .gw-hero .gw-lede strong {
+    color: var(--md-sys-color-on-surface);
+}
+
+.md-typeset .gw-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.md-typeset .gw-portrait {
+    position: relative;
+    justify-self: center;
+    width: min(20rem, 72vw);
+    aspect-ratio: 1;
+}
+
+.md-typeset .gw-portrait::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from var(--gw-angle, 0deg), var(--gw-blue), var(--gw-violet), var(--gw-orange), var(--gw-sky), var(--gw-blue));
+    filter: blur(0.5px);
+    animation: gw-spin 10s linear infinite;
+}
+
+.md-typeset .gw-portrait::after {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--gw-glow), transparent 65%);
+}
+
+@property --gw-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes gw-spin {
+    to { --gw-angle: 360deg; }
+}
+
+.md-typeset .gw-portrait img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 6px solid var(--md-sys-color-surface);
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+}
+
+.md-typeset .gw-badge {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--gw-line);
+    border-radius: 999px;
+    background: var(--gw-glass-strong);
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 12px 30px -14px rgb(0 0 0 / 45%);
+    backdrop-filter: blur(10px);
+    animation: gw-float 6s ease-in-out infinite;
+}
+
+.md-typeset .gw-badge--mvp { top: 6%; left: -12%; }
+.md-typeset .gw-badge--cba { bottom: 10%; right: -14%; animation-delay: -3s; }
+
+.md-typeset .gw-badge i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--gw-orange);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gw-orange) 25%, transparent);
+}
+
+@keyframes gw-float {
+    50% { transform: translateY(-8px); }
+}
+
+/* ----- Stats strip. ----- */
+.md-typeset .gw-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    margin: 0 0 4rem;
+}
+
+.md-typeset .gw-stat {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--gw-line);
+    border-radius: var(--gw-radius);
+    background: var(--gw-glass);
+    backdrop-filter: blur(10px);
+}
+
+.md-typeset .gw-stat b {
+    display: block;
+    background: var(--gw-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.md-typeset .gw-stat span {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+}
+
+/* ----- Section headings on the landing page. ----- */
+.md-typeset .gw-section {
+    margin: 0 0 4.5rem;
+}
+
+.md-typeset .gw-kicker {
+    margin: 0 0 0.4rem;
+    color: var(--gw-orange);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.md-typeset .gw-section > h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+}
+
+.md-typeset .gw-section > p.gw-intro {
+    max-width: 44rem;
+    margin: 0 0 1.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1.05rem;
+}
+
+/* ----- Glass cards with a gradient edge and a cursor spotlight. ----- */
+.md-typeset .gw-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: 1rem;
+}
+
+.md-typeset .gw-card {
+    position: relative;
+    display: block;
+    padding: 1.4rem 1.4rem 1.3rem;
+    overflow: hidden;
+    border: 1px solid var(--gw-line);
+    border-radius: var(--gw-radius);
+    background:
+        radial-gradient(22rem circle at var(--mx, 50%) var(--my, -30%), color-mix(in srgb, var(--gw-blue) 12%, transparent), transparent 45%),
+        var(--gw-glass);
+    color: var(--md-sys-color-on-surface);
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.md-typeset a.gw-card {
+    text-decoration: none;
+}
+
+.md-typeset .gw-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--gw-blue) 45%, transparent);
+    box-shadow: 0 24px 50px -28px var(--gw-glow);
+}
+
+.md-typeset .gw-card h3 {
+    margin: 0.9rem 0 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.md-typeset .gw-card p {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.93rem;
+    line-height: 1.55;
+}
+
+.md-typeset .gw-card .gw-meta {
+    display: block;
+    margin-top: 0.9rem;
+    color: var(--gw-blue);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.md-typeset .gw-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    background: var(--gw-gradient);
+    color: #fff;
+    font-size: 1.2rem;
+    box-shadow: 0 10px 24px -12px var(--gw-glow);
+}
+
+.md-typeset .gw-card--feature {
+    grid-column: 1 / -1;
+    padding: 2rem;
+    border-color: color-mix(in srgb, var(--gw-orange) 40%, transparent);
+    background:
+        radial-gradient(40rem circle at 100% 0%, color-mix(in srgb, var(--gw-orange) 14%, transparent), transparent 55%),
+        radial-gradient(30rem circle at 0% 100%, color-mix(in srgb, var(--gw-blue) 14%, transparent), transparent 55%),
+        var(--gw-glass);
+}
+
+.md-typeset .gw-card--feature h3 {
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+}
+
+.md-typeset .gw-card--feature p {
+    max-width: 46rem;
+    font-size: 1rem;
+}
+
+/* ----- Tags and chips. ----- */
+.md-typeset .gw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset .gw-chips li {
+    margin: 0;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--gw-line);
+    border-radius: 999px;
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.8rem;
+}
+
+/* ----- Career timeline. ----- */
+.md-typeset .gw-timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 1.75rem;
+    list-style: none;
+}
+
+.md-typeset .gw-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.4rem;
+    width: 2px;
+    background: linear-gradient(var(--gw-orange), var(--gw-violet), var(--gw-blue));
+    border-radius: 2px;
+}
+
+.md-typeset .gw-timeline > li {
+    position: relative;
+    margin: 0 0 1rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--gw-line);
+    border-radius: 16px;
+    background: var(--gw-glass);
+    backdrop-filter: blur(8px);
+}
+
+.md-typeset .gw-timeline > li::before {
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    left: -1.72rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 3px solid var(--md-sys-color-surface);
+    border-radius: 50%;
+    background: var(--gw-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gw-blue) 30%, transparent);
+}
+
+.md-typeset .gw-timeline > li.gw-now::before {
+    background: var(--gw-orange);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gw-orange) 35%, transparent), 0 0 18px var(--gw-orange);
+}
+
+.md-typeset .gw-timeline h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.md-typeset .gw-timeline .gw-when {
+    display: block;
+    margin: 0.15rem 0 0.5rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.md-typeset .gw-timeline p,
+.md-typeset .gw-timeline ul {
+    margin: 0.35rem 0 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.93rem;
+}
+
+/* ----- Closing call to action. ----- */
+.md-typeset .gw-cta {
+    position: relative;
+    margin: 0 0 3rem;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    overflow: hidden;
+    border: 1px solid var(--gw-line);
+    border-radius: 28px;
+    background:
+        radial-gradient(40rem circle at 0% 0%, color-mix(in srgb, var(--gw-blue) 24%, transparent), transparent 60%),
+        radial-gradient(40rem circle at 100% 100%, color-mix(in srgb, var(--gw-orange) 20%, transparent), transparent 60%),
+        var(--gw-glass-strong);
+    text-align: center;
+}
+
+.md-typeset .gw-cta h2 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+}
+
+.md-typeset .gw-cta p {
+    max-width: 38rem;
+    margin: 0 auto 1.5rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-typeset .gw-cta .gw-actions {
+    justify-content: center;
+}
+
+/* ----- Article pages. ----- */
+.md-content__inner {
+    padding-bottom: 3rem;
+}
+
+.md-typeset .gw-update {
+    margin: 0 0 1.75rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid color-mix(in srgb, var(--gw-orange) 45%, transparent);
+    border-left: 4px solid var(--gw-orange);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--gw-orange) 8%, transparent);
+}
+
+.md-typeset .gw-update p {
+    margin: 0.25rem 0;
+}
+
+.md-typeset pre,
+.md-typeset .highlight {
+    border-radius: 14px;
+}
+
+.md-typeset img {
+    border-radius: 12px;
+}
+
+/* ----- Footer. ----- */
+.md-footer {
+    background: var(--gw-glass);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--gw-line);
+}
+
+.md-typeset .gw-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.md-typeset .gw-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+.md-typeset .gw-footer a {
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.md-typeset .gw-footer a:hover {
+    color: var(--gw-blue);
+}
+
+/* ----- Scroll reveal where the browser supports scroll-driven animation. ----- */
+@supports (animation-timeline: view()) {
+    .md-typeset .gw-reveal {
+        animation: gw-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+@keyframes gw-reveal {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .md-typeset .gw-portrait::before,
+    .md-typeset .gw-badge,
+    .md-typeset .gw-reveal {
+        animation: none;
+    }
+
+    .md-typeset .md-button,
+    .md-typeset .gw-card {
+        transition: none;
+    }
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .gw-eyebrow { border-radius: 16px; }
+    .md-typeset .gw-badge--mvp { left: -4%; }
+    .md-typeset .gw-badge--cba { right: -4%; }
+}
