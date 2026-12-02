@@ -1,0 +1,22 @@
+# Addresses from the previous Statiq site.
+/posts/first-post            /posts/2019-01-29-cross-platform-builds-msbuild-sdk-extras/  301
+/posts/first-post.html       /posts/2019-01-29-cross-platform-builds-msbuild-sdk-extras/  301
+/posts/code-signing-github   /posts/2019-05-31-code-signing-github-yubikey/  301
+/posts/code-signing-github.html  /posts/2019-05-31-code-signing-github-yubikey/  301
+/posts/rfc-3161-signing      /posts/2019-05-31-rfc-3161-timestamps-signedcms/  301
+/posts/rfc-3161-signing.html /posts/2019-05-31-rfc-3161-timestamps-signedcms/  301
+/posts/dnf-problems-solutions  /posts/2021-10-05-dotnet-foundation-problems-and-solutions/  301
+/posts/dnf-problems-solutions.html  /posts/2021-10-05-dotnet-foundation-problems-and-solutions/  301
+/projects                    /open-source/  301
+/projects.html               /open-source/  301
+/about.html                  /about/  301
+/tags/*                      /posts/  301
+/feed.rss                    /posts/feed.xml  301
+/feed.atom                   /posts/atom.xml  301
+
+# The feeds link each article as <slug>.html, while the pages are served from <slug>/.
+/posts/2019-01-29-cross-platform-builds-msbuild-sdk-extras.html  /posts/2019-01-29-cross-platform-builds-msbuild-sdk-extras/  301
+/posts/2019-05-31-code-signing-github-yubikey.html  /posts/2019-05-31-code-signing-github-yubikey/  301
+/posts/2019-05-31-rfc-3161-timestamps-signedcms.html  /posts/2019-05-31-rfc-3161-timestamps-signedcms/  301
+/posts/2021-10-05-dotnet-foundation-problems-and-solutions.html  /posts/2021-10-05-dotnet-foundation-problems-and-solutions/  301
+/posts/2026-12-03-lessons-from-streaming-bytes.html  /posts/2026-12-03-lessons-from-streaming-bytes/  301
