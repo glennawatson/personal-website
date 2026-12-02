@@ -96,10 +96,9 @@ hide:
 <h2>Articles</h2>
 <p class="gw-intro">Notes from the work. <a href="/posts/">Browse all articles</a>.</p>
 <div class="gw-cards">
+<a class="gw-card" href="/posts/2026-12-03-lessons-from-streaming-bytes/"><h3>Lessons from streaming bytes</h3><p>How NuStreamDocs renders Markdown three times faster than Markdig with over 100 times less memory.</p><span class="gw-meta">December 2026</span></a>
 <a class="gw-card" href="https://www.reactiveui.net/articles/2026-05-07-why-reactiveui-earns-its-keep/"><h3>Why ReactiveUI earns its keep</h3><p>Why the reactive approach still pays off for app developers, nine years after Eric Sink made the case.</p><span class="gw-meta">reactiveui.net · May 2026</span></a>
-<a class="gw-card" href="/posts/2019-05-31-rfc-3161-timestamps-signedcms/"><h3>RFC 3161 timestamps with SignedCms</h3><p>Sign data with SignedCms, add a trusted timestamp and verify both in .NET.</p><span class="gw-meta">May 2019</span></a>
-<a class="gw-card" href="/posts/2019-05-31-code-signing-github-yubikey/"><h3>Sign Git commits with a YubiKey</h3><p>Use an X.509 certificate stored on a YubiKey to sign your GitHub commits.</p><span class="gw-meta">May 2019</span></a>
-</div>
+<a class="gw-card" href="/posts/2019-05-31-rfc-3161-timestamps-signedcms/"><h3>RFC 3161 timestamps with SignedCms</h3><p>Sign data with SignedCms, add a trusted timestamp and verify both in .NET.</p><span class="gw-meta">May 2019</span></a></div>
 </section>
 <section class="gw-cta gw-reveal">
 <h2>Let's build something <span class="gw-gradient-text">that lasts</span></h2>
