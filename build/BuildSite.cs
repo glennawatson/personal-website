@@ -5,10 +5,10 @@
 #:property TreatWarningsAsErrors=true
 #:property PublishAot=false
 #:include ColorSchemeHeadScript.cs
-#:include CloudflareWebAnalytics.cs
 #:package System.CommandLine
 #:package Microsoft.Extensions.Logging.Console
 #:package NuStreamDocs
+#:package NuStreamDocs.Analytics
 #:package NuStreamDocs.Audit
 #:package NuStreamDocs.Blog
 #:package NuStreamDocs.Feed
@@ -41,6 +41,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
+using NuStreamDocs.Analytics;
 using NuStreamDocs.Audit;
 using NuStreamDocs.Blog;
 using NuStreamDocs.Building;
@@ -78,11 +79,17 @@ internal static class BuildSite
     /// <summary>Default port for the preview server.</summary>
     private const int DefaultPort = 8000;
 
+    /// <summary>The width and height in pixels of the square portrait used as the header logo.</summary>
+    private const int LogoSize = 460;
+
     /// <summary>Gets the site and author name.</summary>
     private static ReadOnlySpan<byte> SiteName => "Glenn Watson"u8;
 
     /// <summary>Gets the public site address.</summary>
     private static ReadOnlySpan<byte> SiteUrl => "https://www.glennwatson.net"u8;
+
+    /// <summary>Gets the Cloudflare Web Analytics beacon token. It identifies the site and is public by design.</summary>
+    private static ReadOnlySpan<byte> CloudflareAnalyticsToken => "fecee1ab74db4f9397c983f74a908387"u8;
 
     /// <summary>Gets the footer shown on every page.</summary>
     private static ReadOnlySpan<byte> FooterHtml =>
@@ -180,6 +187,7 @@ internal static class BuildSite
                 static opts => opts
                     .WithSiteName(SiteName)
                     .WithLogo("images/glenn-watson.jpg"u8)
+                    .WithLogoSize(LogoSize, LogoSize)
                     .WithSiteUrl(SiteUrl)
                     .WithRepoUrl("https://github.com/glennawatson"u8)
                     .WithFavicon("/favicon.ico"u8)
@@ -187,7 +195,7 @@ internal static class BuildSite
                 new MdiIconResolver())
             .UseFontAwesome()
             .UsePlugin(new ColorSchemeHeadScript())
-            .UsePlugin(new CloudflareWebAnalytics())
+            .UseCloudflareWebAnalytics(CloudflareAnalyticsToken)
             .UseNav(static opts => (opts with { Tabs = true, Prune = true }).AddExcludes((GlobPattern)"404.md"))
             .UseToc()
             .UseHighlight(HighlightOptions.Default with { CopyButton = true })
