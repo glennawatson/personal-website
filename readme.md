@@ -56,9 +56,8 @@ Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish the
 
 | Job | What it does |
 | --- | --- |
-| Build | Compiles the site builder on Linux and Windows with the standard C# build. It never deploys. |
+| Build | Compiles the site builder with the standard C# build and runs SonarCloud on it. It never deploys. |
 | CodeQL | Scans the site builder's C#, the site's JavaScript and the workflows. It also runs weekly. |
-| SonarCloud | Analyzes the site builder's code quality. |
 | ci-result | Fails when any other job failed, so it is the one check to require. |
 
 Renovate keeps the NuGet packages and the pinned workflow commits up to date.
