@@ -78,6 +78,13 @@ body {
     background: var(--gw-bg);
 }
 
+/* The theme's back-to-top button reads --md3-primary, which the brand does not set, so it would fall back to purple. */
+.md-top {
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    box-shadow: none;
+}
+
 .md-container,
 .md-main {
     background: transparent;
