@@ -2,61 +2,30 @@ name: SonarCloud
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
-  workflow_dispatch:
+    branches: [ main ]
 
 permissions:
   contents: read
 
 concurrency:
-  group: sonarcloud-${{ github.event.pull_request.number || github.run_id }}
+  group: sonarcloud-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   sonarcloud:
     name: Build and analyze
-    # GitHub does not pass repository secrets to fork pull requests.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 1
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          lfs: true
-          persist-credentials: false
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: 11.0.x
-
-      # The site has no tests, so there is no coverage to collect.
-      - name: SonarCloud begin
-        uses: glennawatson/actions-common/.github/actions/sonarcloud@3a553e53c3dcfa0b3b6e5f69d6819243966aae8f # fix/sonarcloud-file-based-apps
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          mode: begin
-          project-key: glennawatson_personal-website
-          organization: glennawatson
-          working-directory: .
-          exclusions: 'site/**,docs/images/**'
-
-      # Building the site compiles the C# builder, which is what the scanner analyzes.
-      - name: Build the site
-        run: dotnet run --file build/BuildSite.cs -c Release -- build
-
-      - name: SonarCloud end
-        uses: glennawatson/actions-common/.github/actions/sonarcloud@3a553e53c3dcfa0b3b6e5f69d6819243966aae8f # fix/sonarcloud-file-based-apps
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        with:
-          mode: end
-          project-key: glennawatson_personal-website
-          working-directory: .
+    # Pinned to glennawatson/actions-common#8, which lets the scanner analyze file-based apps. Move to main once it merges.
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@df7706ad1e3d6fa573a438cfaf843d2bf6651650 # fix/sonarcloud-file-based-apps
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      # The site builder is a file-based app; dotnet restore and build accept the .cs file in place of a solution.
+      srcFolder: '.'
+      solutionFile: build/BuildSite.cs
+      runsOn: ubuntu-latest
+      performTests: false
+      sonarProjectKey: glennawatson_personal-website
+      sonarOrganization: glennawatson
+      sonarExclusions: 'site/**,docs/images/**'
