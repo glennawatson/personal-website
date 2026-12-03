@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <PackageVersion Include="NuStreamDocs" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Audit" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Blog" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Feed" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Highlight" Version="$(NuStreamDocsVersion)" />

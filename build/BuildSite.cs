@@ -9,6 +9,7 @@
 #:package System.CommandLine
 #:package Microsoft.Extensions.Logging.Console
 #:package NuStreamDocs
+#:package NuStreamDocs.Audit
 #:package NuStreamDocs.Blog
 #:package NuStreamDocs.Feed
 #:package NuStreamDocs.Highlight
@@ -31,6 +32,7 @@
 
 // Builds and previews glennwatson.net. Run from the repository root:
 //   dotnet run --file build/BuildSite.cs -- build
+//   dotnet run --file build/BuildSite.cs -- build --strict
 //   dotnet run --file build/BuildSite.cs -- serve --port 8000
 using System;
 using System.CommandLine;
@@ -39,6 +41,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
+using NuStreamDocs.Audit;
 using NuStreamDocs.Blog;
 using NuStreamDocs.Building;
 using NuStreamDocs.Common;
@@ -98,8 +101,10 @@ internal static class BuildSite
     {
         var portOption = new Option<int>("--port", "-p") { Description = "Port for the preview server.", DefaultValueFactory = static _ => DefaultPort };
 
-        var build = new Command("build", "Build the site into site/.");
-        build.SetAction(static (_, ct) => RunBuildAsync(ct));
+        var strictOption = new Option<bool>("--strict") { Description = "Fail the build on any page audit finding as well as on a broken internal link." };
+
+        var build = new Command("build", "Build the site into site/.") { strictOption };
+        build.SetAction((parseResult, ct) => RunBuildAsync(parseResult.GetValue(strictOption), ct));
 
         var serve = new Command("serve", "Rebuild on change and serve the site locally.") { portOption };
         serve.SetAction((parseResult, ct) => RunServeAsync(parseResult.GetValue(portOption), ct));
@@ -109,14 +114,24 @@ internal static class BuildSite
     }
 
     /// <summary>Builds the site once.</summary>
+    /// <param name="strict">Whether page audit findings fail the build.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>Process exit code.</returns>
-    private static async Task<int> RunBuildAsync(CancellationToken cancellationToken)
+    private static async Task<int> RunBuildAsync(bool strict, CancellationToken cancellationToken)
     {
         using var loggerFactory = CreateLoggerFactory();
         var logger = loggerFactory.CreateLogger(typeof(BuildSite));
-        await ConfigureBuilder(logger).BuildAsync(cancellationToken).ConfigureAwait(false);
-        return 0;
+        var builder = ConfigureBuilder(logger);
+        if (strict)
+        {
+            builder = builder.UseAudit(AuditOptions.Default.WithStrict(), logger);
+        }
+
+        await builder.BuildAsync(cancellationToken).ConfigureAwait(false);
+
+        // The link validator and the audit report a strict failure through Environment.ExitCode, and the value
+        // returned here replaces it, so pass it on.
+        return Environment.ExitCode;
     }
 
     /// <summary>Rebuilds on change and serves the site.</summary>
