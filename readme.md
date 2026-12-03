@@ -50,23 +50,7 @@ tags: First tag, Second tag
 
 Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish them.
 
-## Continuous integration
-
-[`ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`. Each job calls a shared workflow from [actions-common](https://github.com/glennawatson/actions-common):
-
-| Job | What it does |
-| --- | --- |
-| Build | Compiles the site builder with the standard C# build and runs SonarCloud on it. It never deploys. |
-| CodeQL | Scans the site builder's C#, the site's JavaScript and the workflows. It also runs weekly. |
-| ci-result | Fails when any other job failed, so it is the one check to require. |
-
-Renovate keeps the NuGet packages and the pinned workflow commits up to date.
-
-## Deploy
-
-A separate workflow, [`deploy.yml`](.github/workflows/deploy.yml), deploys the site to the `glennwatson` Cloudflare Pages project. It runs on a push to `main`, which the branch ruleset only allows once CI passes, or when started by hand.
-
-One job generates the site, and a second uploads it with Cloudflare's `wrangler-action`. Only the upload job can read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. They live in the `production` environment, which only `main` can use, and no workflow passes or inherits them.
+## Hosting
 
 Cloudflare redirect rules send `glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` to `www.glennwatson.net`. Cloudflare Web Analytics counts visits without cookies.
 
