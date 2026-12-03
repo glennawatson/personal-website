@@ -1,0 +1,31 @@
+name: SonarCloud
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sonarcloud:
+    name: Build and analyze
+    # Pinned to glennawatson/actions-common#8, which lets the scanner analyze file-based apps. Move to main once it merges.
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@df7706ad1e3d6fa573a438cfaf843d2bf6651650 # fix/sonarcloud-file-based-apps
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      # The site builder is a file-based app; dotnet restore and build accept the .cs file in place of a solution.
+      srcFolder: '.'
+      solutionFile: build/BuildSite.cs
+      runsOn: ubuntu-latest
+      performTests: false
+      sonarProjectKey: glennawatson_personal-website
+      sonarOrganization: glennawatson
+      sonarExclusions: 'site/**,docs/images/**'

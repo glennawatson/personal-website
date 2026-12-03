@@ -1,0 +1,32 @@
+name: "CodeQL Advanced"
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '17 9 * * 2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  codeql:
+    permissions:
+      contents: read
+      actions: read
+      packages: read
+      security-events: write
+    name: CodeQL
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@804f9721db60cf942baca54589e93202bcf2ab1c # main
+    with:
+      # The site builder is a file-based app; dotnet restore and build accept the .cs file in place of a solution.
+      srcFolder: '.'
+      solutionFile: build/BuildSite.cs
+      csharpRunsOn: ubuntu-latest
+      analyzeJavaScript: true

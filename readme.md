@@ -1,4 +1,4 @@
-[![Deploy website](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml)
+[![Build website](https://github.com/glennawatson/personal-website/actions/workflows/main.yml/badge.svg)](https://github.com/glennawatson/personal-website/actions/workflows/main.yml)
 
 # glennwatson.net
 
@@ -34,6 +34,6 @@ tags: First tag, Second tag
 
 ## Deploy
 
-Every push to `main` builds the site and deploys it to the `glennwatson` Cloudflare Pages project.
+Every push to `main` builds the site and deploys it to the `glennwatson` Cloudflare Pages project, through the shared `workflow-common-static-site.yml` workflow in [actions-common](https://github.com/glennawatson/actions-common).
 The deploy reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the `production` environment, which only `main` can use.
 `glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` redirect to `www.glennwatson.net` through Cloudflare redirect rules.
