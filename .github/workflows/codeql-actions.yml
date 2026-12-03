@@ -1,0 +1,24 @@
+name: "CodeQL GitHub Actions"
+# No paths filter: the ruleset requires CodeQL results on every pull request, so this must run on each one.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+  - cron: '17 9 * * 2'
+permissions: {}
+concurrency:
+  group: codeql-actions-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  analyze-actions:
+    name: Analyze GitHub Actions
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+      packages: read
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@804f9721db60cf942baca54589e93202bcf2ab1c # main
+    with:
+      analyzeCSharp: false
