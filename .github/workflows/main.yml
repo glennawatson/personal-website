@@ -2,41 +2,24 @@ name: Build website
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: website-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          lfs: true
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
-        with:
-          dotnet-version: 11.0.x
-
-      # The build runs the link validator in strict mode, so a broken internal link fails this step.
-      - name: Build the site
-        run: dotnet run --file build/BuildSite.cs -c Release -- build
-
-      - name: Upload the site
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: site
-          path: site
-          include-hidden-files: false
+  website:
+    name: Website
+    # Pinned to glennawatson/actions-common#10, which adds the shared site workflow. Move to main once it merges.
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-static-site.yml@dd419bd2ec703d31ad6982a5216075104ca0d229 # feat/static-site-workflow
+    # The deploy job reads the Cloudflare secrets from the production environment, which only main can use.
+    secrets: inherit
+    with:
+      builder: build/BuildSite.cs
+      lfs: true
+      deploy: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      cloudflareProjectName: glennwatson
+      environmentUrl: https://www.glennwatson.net
