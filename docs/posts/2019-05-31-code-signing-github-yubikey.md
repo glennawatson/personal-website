@@ -6,11 +6,8 @@ tags: Code Signing, YubiKey, Git
 
 # Sign your GitHub commits with a code signing certificate and a YubiKey
 
-<div class="gw-update" markdown>
-
-**Updated in 2026.** The `ykman` commands now use the YubiKey Manager 4 syntax, and the slot numbers are consistent throughout. GitHub can now also verify commits signed with SSH keys, which is simpler if you do not need a certificate from a certificate authority.
-
-</div>
+!!! note "Updated in 2026"
+    The `ykman` commands now use the YubiKey Manager 4 syntax, and the slot numbers are consistent throughout. GitHub can now also verify commits signed with SSH keys, which is simpler if you do not need a certificate from a certificate authority.
 
 I used to sign my commits with a GPG key, based on Geoffrey Huntley's excellent [notes on Git](https://web.archive.org/web/20190817230634/https://ghuntley.com/notes/git/) (archived copy).
 
@@ -44,6 +41,7 @@ On Windows you can use the [YubiKey Minidriver](https://www.yubico.com/support/d
 
 These steps use a PIN policy of once per session and no touch policy. The [ykman PIV documentation](https://docs.yubico.com/software/yubikey/tools/ykman/PIV_Commands.html) lists the other options. They install the key into slot 9c, the digital signature slot.
 
+/// steps
 1. Export the certificate and its private key as a PFX file. Back it up somewhere safe: anyone who gets this file can pretend to be you.
 1. Install [YubiKey Manager](https://www.yubico.com/support/download/yubikey-manager/) and open a command prompt.
 1. Change the PIN from the default of 123456, if you have not already: `ykman piv access change-pin -P 123456 -n <new pin>`
@@ -52,6 +50,7 @@ These steps use a PIN policy of once per session and no touch policy. The [ykman
 1. Import the certificate: `ykman piv certificates import 9c C:\path\to\your.pfx`
 1. When prompted, enter the PIN, the management key and the PFX password again.
 1. If the certificate does not show up in smimesign in the next section, sign out of Windows and back in.
+///
 
 ## Set up Git
 
@@ -59,10 +58,11 @@ These steps use S/MIME signing for all your repositories. [GitHub's guide to sig
 
 We wrap smimesign in a batch file so it always asks a timestamp authority to timestamp the signature. When I wrote this, smimesign had an [open issue](https://github.com/github/smimesign/issues/47) with timestamp authorities.
 
+/// steps
 1. Install [smimesign](https://github.com/github/smimesign).
 1. Create a batch file called `sign.cmd` in a folder on your PATH:
 
-    ```bat
+    ```bat title="sign.cmd"
     @echo off
     smimesign.exe --timestamp-authority http://timestamp.digicert.com %*
     ```
@@ -77,6 +77,7 @@ We wrap smimesign in a batch file so it always asks a timestamp authority to tim
 
 1. Run `smimesign --list-keys` and copy the **serial number** of the certificate you want to use. Use the serial number, not the ID.
 1. Set it as your signing key: `git config --global user.signingkey a2dfa7e8c9c4d1616f1009c988bb70f`
+///
 
 Each time you commit, Windows now asks for the PIN you set earlier.
 

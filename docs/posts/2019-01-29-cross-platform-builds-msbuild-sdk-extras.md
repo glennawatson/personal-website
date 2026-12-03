@@ -6,11 +6,8 @@ tags: .NET, MSBuild, Xamarin
 
 # Cross-platform builds with MSBuild.Sdk.Extras and Xamarin
 
-<div class="gw-update" markdown>
-
-**Updated in 2026.** Since .NET 6 the standard .NET SDK understands platform target frameworks such as `net10.0-android` and `net10.0-ios`, so most projects no longer need MSBuild.Sdk.Extras. Xamarin has been replaced by .NET for Android and .NET for iOS, and Visual Studio for Mac has been retired. The platform folder technique below still works unchanged with modern target frameworks.
-
-</div>
+!!! note "Updated in 2026"
+    Since .NET 6 the standard .NET SDK understands platform target frameworks such as `net10.0-android` and `net10.0-ios`, so most projects no longer need MSBuild.Sdk.Extras. Xamarin has been replaced by .NET for Android and .NET for iOS, and Visual Studio for Mac has been retired. The platform folder technique below still works unchanged with modern target frameworks.
 
 In August 2018 I took over the day-to-day management of the ReactiveUI project. ReactiveUI is a cross-platform, functional-style MVVM framework built on the Reactive Extensions for .NET. We support a lot of platforms, which makes building and testing the product harder.
 
@@ -26,7 +23,7 @@ Oren Novotny's [MSBuild.Sdk.Extras](https://github.com/novotnyllc/MSBuildSdkExtr
 
 To get started, add a file called `global.json` next to your solution file. It sets the version of MSBuild.Sdk.Extras that every project in the folders below it uses:
 
-```json
+```json title="global.json"
 {
     "msbuild-sdks": {
         "MSBuild.Sdk.Extras": "1.6.65"
@@ -67,7 +64,7 @@ Our projects target .NET Framework and UWP. We run CI on Windows and macOS, the 
 
 The best approach we found is a condition on `TargetFrameworks` that only adds them when the build runs on Windows:
 
-```xml
+```xml hl_lines="4"
 <Project Sdk="MSBuild.Sdk.Extras">
   <PropertyGroup>
     <TargetFrameworks>MonoAndroid81;Xamarin.iOS10;Xamarin.Mac20;Xamarin.TVOS10;Xamarin.WatchOS10;tizen40;netstandard2.0</TargetFrameworks>
@@ -86,17 +83,17 @@ In the past, code that had to compile on several platforms was often full of `#i
 
 Instead we use a `Platforms` folder in the project, with one folder per platform:
 
-```text
-src/
-├── Platforms/
-│   ├── ios/
-│   ├── net4/
-│   ├── wpf/
-│   ├── winforms/
-│   └── uwp/
-├── cross-platform-code/
-└── more-platform-common-code/
-```
+/// file-tree
+- src/
+  - Platforms/
+    - ios/
+    - net4/
+    - wpf/
+    - winforms/
+    - uwp/
+  - cross-platform-code/
+  - more-platform-common-code/
+///
 
 MSBuild reads a project file from top to bottom. First we add an `ItemGroup` that removes everything under `Platforms` from the build, using a glob. We add each platform back later.
 

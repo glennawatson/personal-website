@@ -14,10 +14,13 @@ using NuStreamDocs.Audit;
 using NuStreamDocs.Blog;
 using NuStreamDocs.Building;
 using NuStreamDocs.Common;
+using NuStreamDocs.Components;
 using NuStreamDocs.Csp;
+using NuStreamDocs.ExternalLinks;
 using NuStreamDocs.Feed;
 using NuStreamDocs.Highlight;
 using NuStreamDocs.Icons.MaterialDesign;
+using NuStreamDocs.Images;
 using NuStreamDocs.Lightbox;
 using NuStreamDocs.LinkValidator;
 using NuStreamDocs.Links;
@@ -25,10 +28,12 @@ using NuStreamDocs.MarkdownExtensions;
 using NuStreamDocs.Nav;
 using NuStreamDocs.Optimize;
 using NuStreamDocs.Privacy;
+using NuStreamDocs.ReadingTime;
 using NuStreamDocs.Serve;
 using NuStreamDocs.Sitemap;
 using NuStreamDocs.SmartSymbols;
 using NuStreamDocs.Social;
+using NuStreamDocs.TableSort;
 using NuStreamDocs.Theme.Material3;
 using NuStreamDocs.Toc;
 
@@ -49,8 +54,8 @@ internal static class SiteBuilder
     /// <summary>Default port for the preview server.</summary>
     private const int DefaultPort = 8000;
 
-    /// <summary>The width and height in pixels of the square portrait used as the header logo.</summary>
-    private const int LogoSize = 460;
+    /// <summary>The width and height in pixels of the square portrait used as the header logo; twice its displayed size for high-density screens.</summary>
+    private const int LogoSize = 80;
 
     /// <summary>Gets the site and author name.</summary>
     private static ReadOnlySpan<byte> SiteName => "Glenn Watson"u8;
@@ -190,7 +195,7 @@ internal static class SiteBuilder
             .UseMaterial3Theme(
                 static opts => opts
                     .WithSiteName(SiteName)
-                    .WithLogo("images/glenn-watson.jpg"u8)
+                    .WithLogo("images/glenn-watson-80.webp"u8)
                     .WithLogoSize(LogoSize, LogoSize)
                     .WithSiteUrl(SiteUrl)
                     .WithRepoUrl("https://github.com/glennawatson"u8)
@@ -202,9 +207,14 @@ internal static class SiteBuilder
             .UseNav(static opts => (opts with { Tabs = true, Prune = true }).AddExcludes((GlobPattern)"404.md"))
             .UseToc()
             .UseHighlight(HighlightOptions.Default with { CopyButton = true })
+            .UseImages(static opts => opts.WithEagerFirstImages(1))
             .UseLightbox()
+            .UseExternalLinks()
             .UseSmartSymbols()
             .UseCommonMarkdownExtensions()
+            .UseComponents()
+            .UseReadingTime()
+            .UseTableSort()
             .UseMarkdownLinks()
             .UseSitemap()
             .UseSocial()
@@ -217,6 +227,7 @@ internal static class SiteBuilder
             .UsePrivacy(ConfigurePrivacy)
             .UseCsp(ConfigureCsp)
             .UseHtmlMinify()
+            .UseAssetMinify()
             .UseLinkValidator(LinkValidatorOptions.Default with { StrictInternal = true }, logger);
     }
 }

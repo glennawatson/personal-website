@@ -6,11 +6,8 @@ tags: .NET Foundation, Open Source
 
 # .NET Foundation problems and solutions
 
-<div class="gw-update" markdown>
-
-**Looking back.** I wrote this in October 2021. I later served on the .NET Foundation board from 2023 to February 2026, working on the kind of problems this post describes.
-
-</div>
+!!! info "Looking back"
+    I wrote this in October 2021. I later served on the .NET Foundation board from 2023 to February 2026, working on the kind of problems this post describes.
 
 ## What has been happening behind the scenes
 
@@ -38,7 +35,7 @@ A lot of the pressure went away when we moved our main release cycle to GitHub A
 
 Recently we were unable to release for three months. The problem was only resolved after Geoffrey Huntley, the previous lead maintainer, posted about it on Twitter.
 
-![Geoffrey Huntley's tweet: ReactiveUI's certificate signing has been expired for a month and they cannot release software](/images/geoff-huntley-tweet.png){ width="558" height="673" }
+![Geoffrey Huntley's tweet: ReactiveUI's certificate signing has been expired for a month and they cannot release software](/images/geoff-huntley-tweet.png "Geoffrey Huntley's tweet about the expired signing certificate"){ width="558" height="673" }
 
 A current pain point is SignClient. It fails, and it struggles with large numbers of requests. Again, we had a lot of trouble getting it recognised that the problem was real.
 
@@ -52,7 +49,7 @@ I then saw that our main repository had been moved into the .NET Foundation's Gi
 
 We had to make an urgent decision. We chose to route our GitHub sponsorships through ReactiveMarbles, an organisation where we had been developing new code separately from the DNF.
 
-![GitHub Enterprise settings showing the .NET Foundation enterprise account](/images/enterprise-github.png){ width="793" height="140" }
+![GitHub Enterprise settings showing the .NET Foundation enterprise account](/images/enterprise-github.png "The .NET Foundation enterprise account on GitHub"){ width="793" height="140" }
 
 We were not sure what the change meant for sponsorships.
 
@@ -70,7 +67,7 @@ We already had a non-profit organisation for running training, so we got a code 
 
 When we went to change our signing certificate on NuGet, we found our signing organisation was locked to "Dot Net Foundation".
 
-![NuGet settings showing the signing organisation locked to the .NET Foundation](/images/lock-out-nuget.png){ width="1208" height="439" }
+![NuGet settings showing the signing organisation locked to the .NET Foundation](/images/lock-out-nuget.png "The NuGet signing organisation, locked to the .NET Foundation"){ width="1208" height="439" }
 
 This meant we could not use our certificate, registered to "ReactiveUI Association Inc".
 
@@ -95,3 +92,5 @@ We do not want to come across as attacking the DNF. We have had some very big is
 Several board members have acknowledged the information I gave them and said it will be a high priority at their next board meeting.
 
 Let's work together as a community to find the best solution, with the DNF or without it. As a community we should help each other out.
+
+*[DNF]: .NET Foundation

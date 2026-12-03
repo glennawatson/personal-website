@@ -10,13 +10,21 @@ I built [NuStreamDocs](https://github.com/glennawatson/NuStreamDocs) to generate
 It follows one rule: the text stays as bytes from the moment it leaves the disk until it goes back to disk as HTML.
 This post covers what I learned following that rule, the .NET APIs that make it practical, and what it buys in speed.
 
-**The short version:** in NuStreamDocs' own benchmarks, the core pipeline builds 211 pages of the ReactiveUI documentation in about 11 milliseconds.
-Once running, the parser, the renderer and the syntax highlighter make no allocations at all for a page.
-An allocation is when a program asks for a new piece of memory to hold something, such as a string or an array.
-On 337 real pages, it built a whole site in about 160 milliseconds, where MkDocs, Zensical and Statiq took between 1.6 and 8.1 seconds.
-It also turns Markdown into HTML about three times faster than Markdig, a popular and well-optimised .NET Markdown engine, and allocates more than 100 times less memory.
-Those tools are slower for real reasons, and most of those reasons buy them something NuStreamDocs does not have.
-The trade-offs section near the end covers what each approach gives and what it costs.
+!!! abstract "The short version"
+    In NuStreamDocs' own benchmarks, the core pipeline builds 211 pages of the ReactiveUI documentation in about 11 milliseconds.
+    Once running, the parser, the renderer and the syntax highlighter make no allocations at all for a page.
+    An allocation is when a program asks for a new piece of memory to hold something, such as a string or an array.
+    On 337 real pages, it built a whole site in about 160 milliseconds, where MkDocs, Zensical and Statiq took between 1.6 and 8.1 seconds.
+    It also turns Markdown into HTML about three times faster than Markdig, a popular and well-optimised .NET Markdown engine, and allocates more than 100 times less memory.
+    Those tools are slower for real reasons, and most of those reasons buy them something NuStreamDocs does not have.
+    The trade-offs section near the end covers what each approach gives and what it costs.
+
+/// stats
+- **11 ms** to build 211 pages with the core pipeline
+- **160 ms** to build 337 real pages, against 1.6 to 8.1 seconds for MkDocs, Zensical and Statiq
+- **3x** faster than Markdig at turning Markdown into HTML
+- **100x+** less memory allocated than Markdig
+///
 
 ## Why allocations matter
 
@@ -305,10 +313,10 @@ In a real build, that difference grows with every page.
 Each time is the average of 15 runs after 5 warm-up runs, and every result sat well outside its margin of error.
 I ran it with BenchmarkDotNet 0.16 on an Intel Core Ultra 5 250K Plus under Fedora Linux, pinned to five performance cores.
 
-Two limits are worth knowing.
-First, the two engines do not produce identical HTML, so this compares two engines doing the same job, not the same output byte for byte.
-Second, this is one machine and one set of documents.
-Your pages and your hardware will give different numbers, but the gap in memory comes from the design, so I expect it to hold.
+!!! warning "Two limits are worth knowing"
+    First, the two engines do not produce identical HTML, so this compares two engines doing the same job, not the same output byte for byte.
+    Second, this is one machine and one set of documents.
+    Your pages and your hardware will give different numbers, but the gap in memory comes from the design, so I expect it to hold.
 
 ## What I would tell someone starting out
 
@@ -319,3 +327,8 @@ Your pages and your hardware will give different numbers, but the gap in memory 
 - Measure every change, and keep only what the numbers prove.
 
 NuStreamDocs is open source on [GitHub](https://github.com/glennawatson/NuStreamDocs), and this site is built with it.
+
+*[SIMD]: Single instruction, multiple data
+*[LINQ]: .NET's query syntax for collections
+*[UTF-8]: A text encoding where each English letter takes one byte
+*[UTF-16]: A text encoding where each English letter takes two bytes
