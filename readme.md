@@ -62,6 +62,12 @@ Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish the
 
 Renovate keeps the NuGet packages and the pinned workflow commits up to date.
 
+## Download and star counts
+
+Each NuGet download and GitHub star count in the pages is marked with a `data-stat` attribute. [`update-stats.yml`](.github/workflows/update-stats.yml) runs [`build/UpdateStats.cs`](build/UpdateStats.cs) every night. It reads the counts through Refit clients, with Refit's retry handler, and opens a pull request that merges itself once CI passes. The pull request is opened with a GitHub App token, from `STATS_APP_CLIENT_ID` and `STATS_APP_PRIVATE_KEY` in the `stats_update` environment, so that CI runs on it.
+
+To refresh the counts by hand, run `dotnet run --file build/UpdateStats.cs`.
+
 ## Deploy
 
 A separate workflow, [`deploy.yml`](.github/workflows/deploy.yml), deploys the site to the `glennwatson` Cloudflare Pages project. It runs on a push to `main`, which the branch ruleset only allows once CI passes, or when started by hand.
