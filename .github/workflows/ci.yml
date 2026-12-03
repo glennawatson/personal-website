@@ -22,11 +22,15 @@ jobs:
     permissions:
       contents: read
       actions: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@33756b2dabd8a733981320d33a4e08a05dee660e # main
+      pull-requests: write
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@fa2734ed6e2a7861ad8fdd23506b22ae6ac4e0bd # main
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
       srcFolder: '.'
       solutionFile: build/BuildSite.cs
       performTests: false
+      sonarExclusions: 'site/**,docs/images/**'
 
   strict:
     name: Strict site build
@@ -53,7 +57,7 @@ jobs:
       actions: read
       packages: read
       security-events: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@f0b1a129f7847c9587597bc08fc507416b3cc886 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@fa2734ed6e2a7861ad8fdd23506b22ae6ac4e0bd # main
     with:
       # The site builder is a file-based app with no solution. Its #:include files build with it.
       srcFolder: '.'
@@ -61,28 +65,12 @@ jobs:
       csharpRunsOn: ubuntu-latest
       analyzeJavaScript: true
 
-  sonarcloud:
-    name: SonarCloud
-    if: github.event_name != 'schedule'
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-sonarcloud.yml@f0b1a129f7847c9587597bc08fc507416b3cc886 # main
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-    with:
-      # The site builder is a file-based app; dotnet restore and build accept the .cs file in place of a solution.
-      srcFolder: '.'
-      solutionFile: build/BuildSite.cs
-      runsOn: ubuntu-latest
-      performTests: false
-      sonarProjectKey: glennawatson_personal-website
-      sonarOrganization: glennawatson
-      sonarExclusions: 'site/**,docs/images/**'
-
   # One check to require in the branch ruleset. It waits for every other job and fails when any of them failed or
   # was cancelled, so skipped jobs count as passing and a new job needs no ruleset change.
   ci-result:
     name: ci-result
     if: always()
-    needs: [build, strict, codeql, sonarcloud]
+    needs: [build, strict, codeql]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
