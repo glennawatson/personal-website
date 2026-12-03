@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/glennawatson/personal-website/security/advisories/new
+    about: Report vulnerabilities privately, not in a public issue.
+  - name: Contact Glenn
+    url: https://www.linkedin.com/in/glennawatson/
+    about: For anything that is not a problem with the site, message me on LinkedIn.
