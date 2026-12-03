@@ -57,7 +57,6 @@ Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish the
 | Job | What it does |
 | --- | --- |
 | Build | Compiles the site builder on Linux and Windows with the standard C# build. It never deploys. |
-| Strict site build | Builds the site with `--strict`, which fails on a broken internal link or any page audit finding. |
 | CodeQL | Scans the site builder's C#, the site's JavaScript and the workflows. It also runs weekly. |
 | SonarCloud | Analyzes the site builder's code quality. |
 | ci-result | Fails when any other job failed, so it is the one check to require. |
