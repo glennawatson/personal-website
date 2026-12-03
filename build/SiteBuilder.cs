@@ -16,13 +16,13 @@ using NuStreamDocs.Building;
 using NuStreamDocs.Common;
 using NuStreamDocs.Feed;
 using NuStreamDocs.Highlight;
-using NuStreamDocs.Icons.FontAwesome;
 using NuStreamDocs.Icons.MaterialDesign;
 using NuStreamDocs.Lightbox;
 using NuStreamDocs.LinkValidator;
 using NuStreamDocs.Links;
 using NuStreamDocs.MarkdownExtensions;
 using NuStreamDocs.Nav;
+using NuStreamDocs.Privacy;
 using NuStreamDocs.Serve;
 using NuStreamDocs.Sitemap;
 using NuStreamDocs.SmartSymbols;
@@ -144,6 +144,22 @@ internal static class SiteBuilder
     private static DirectoryPath ResolveOutput(DirectoryInfo? output) =>
         output is null ? RootDirectory / SiteFolder : (DirectoryPath)output.FullName;
 
+    /// <summary>Self-hosts the files the pages load from jsDelivr, the only CDN they use.</summary>
+    /// <param name="options">The default privacy options.</param>
+    /// <returns>The site's privacy options.</returns>
+    /// <remarks>
+    /// Naming the host leaves outbound links and the analytics beacon alone. The URL pattern also matches jsDelivr's
+    /// /npm/package@version/ addresses, whose '@' NuStreamDocs 1.21.0 misreads when it extracts the host. The download
+    /// cache lives outside site/, and the audit manifest is off, so neither is deployed.
+    /// </remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static PrivacyOptions ConfigurePrivacy(PrivacyOptions options) =>
+        options
+            .AddHostsAllowed("cdn.jsdelivr.net"u8)
+            .AddUrlIncludePatterns("https://cdn.jsdelivr.net/*"u8)
+            .WithCacheDirectory(RootDirectory / ".cache" / "privacy")
+            .WithAuditManifestPath(""u8);
+
     /// <summary>Configures the builder shared by the build and serve verbs.</summary>
     /// <param name="logger">Logger for the build, the preview server and the link validator.</param>
     /// <param name="output">Folder the site is written to.</param>
@@ -171,7 +187,6 @@ internal static class SiteBuilder
                     .WithFavicon("/favicon.ico"u8)
                     .WithCopyrightHtml(FooterHtml),
                 new MdiIconResolver())
-            .UseFontAwesome()
             .UsePlugin(new ColorSchemeHeadScript())
             .UseCloudflareWebAnalytics(CloudflareAnalyticsToken)
             .UseNav(static opts => (opts with { Tabs = true, Prune = true }).AddExcludes((GlobPattern)"404.md"))
@@ -189,6 +204,7 @@ internal static class SiteBuilder
                 [.. SiteName],
                 [.. "Articles on .NET, open source, code signing and engineering."u8],
                 (PathSegment)PostsFolder))
+            .UsePrivacy(ConfigurePrivacy)
             .UseLinkValidator(LinkValidatorOptions.Default with { StrictInternal = true }, logger);
     }
 }
