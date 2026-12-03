@@ -14,12 +14,12 @@
 #:package NuStreamDocs.Blog
 #:package NuStreamDocs.Feed
 #:package NuStreamDocs.Highlight
-#:package NuStreamDocs.Icons.FontAwesome
 #:package NuStreamDocs.Icons.MaterialDesign
 #:package NuStreamDocs.Lightbox
 #:package NuStreamDocs.LinkValidator
 #:package NuStreamDocs.MarkdownExtensions
 #:package NuStreamDocs.Nav
+#:package NuStreamDocs.Privacy
 #:package NuStreamDocs.Serve
 #:package NuStreamDocs.Sitemap
 #:package NuStreamDocs.SmartSymbols

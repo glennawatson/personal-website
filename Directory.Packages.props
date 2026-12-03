@@ -39,12 +39,12 @@
     <PackageVersion Include="NuStreamDocs.Blog" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Feed" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Highlight" Version="$(NuStreamDocsVersion)" />
-    <PackageVersion Include="NuStreamDocs.Icons.FontAwesome" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Icons.MaterialDesign" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Lightbox" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.LinkValidator" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.MarkdownExtensions" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Nav" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Privacy" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Serve" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Sitemap" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.SmartSymbols" Version="$(NuStreamDocsVersion)" />

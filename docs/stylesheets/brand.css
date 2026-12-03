@@ -171,6 +171,17 @@ body {
     text-underline-offset: 0.18em;
 }
 
+/* Links inside running text are underlined, so they do not rely on colour alone. Pills, cards and buttons carry classes. */
+.md-typeset :is(p, li, td, blockquote) a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.md-typeset :is(p, li, td, blockquote) a:not([class]):hover {
+    text-decoration-color: currentColor;
+}
+
 /* ----- Buttons: GitHub's flat buttons. ----- */
 .md-typeset .md-button {
     display: inline-flex;
@@ -242,6 +253,22 @@ body {
     border-left: 1px solid var(--gw-line);
     color: var(--gw-blue);
     font-weight: 600;
+}
+
+/* Icons are inline Material Design SVGs inside an <i class="gw-glyph">, sized to the surrounding text. */
+.md-typeset .gw-glyph {
+    display: inline-flex;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    font-style: normal;
+    vertical-align: -0.125em;
+}
+
+.md-typeset .gw-glyph svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
 }
 
 .md-typeset .gw-pill i,

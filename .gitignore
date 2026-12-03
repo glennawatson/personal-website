@@ -358,8 +358,9 @@ MigrationBackup/
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
 
-# Rendered site written by build/BuildSite.cs
+# Rendered site written by build/BuildSite.cs, and its download cache
 /site/
+/.cache/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
