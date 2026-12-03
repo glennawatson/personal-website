@@ -50,6 +50,10 @@ tags: First tag, Second tag
 
 Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish them.
 
+## Download and star counts
+
+Counts marked with a `data-stat` attribute refresh every night. [`update-stats.yml`](.github/workflows/update-stats.yml) runs [`build/UpdateStats.cs`](build/UpdateStats.cs) and opens a pull request that merges itself once CI passes. To refresh them by hand, run `dotnet run --file build/UpdateStats.cs`.
+
 ## Hosting
 
 Cloudflare redirect rules send `glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` to `www.glennwatson.net`. Cloudflare Web Analytics counts visits without cookies.

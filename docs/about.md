@@ -17,7 +17,7 @@ hide:
 </ul>
 
 <div class="gw-stats">
-<div class="gw-stat"><b>550M+</b><span>NuGet downloads of the packages I maintain</span></div>
+<div class="gw-stat"><b data-stat="nuget-total">570M+</b><span>NuGet downloads of the packages I maintain</span></div>
 <div class="gw-stat"><b>MVP</b><span>Microsoft Most Valuable Professional, Developer Technologies, since 2019</span></div>
 <div class="gw-stat"><b>Board</b><span>.NET Foundation board member from 2023 to February 2026</span></div>
 </div>

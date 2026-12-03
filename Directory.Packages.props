@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <PackageVersion Include="System.CommandLine" Version="3.0.0" />
+    <PackageVersion Include="Refit" Version="17.1.0" />
   </ItemGroup>
 
   <Choose>
