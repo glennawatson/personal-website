@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <NuStreamDocsVersion>2.0.0</NuStreamDocsVersion>
+    <NuStreamDocsVersion>2.2.0</NuStreamDocsVersion>
     <RoslynCommonAnalyzersVersion>5.2.0</RoslynCommonAnalyzersVersion>
   </PropertyGroup>
 
@@ -37,8 +37,11 @@
     <PackageVersion Include="NuStreamDocs.Analytics" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Audit" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Blog" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Components" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.ExternalLinks" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Feed" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Csp" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Images" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Highlight" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Icons.MaterialDesign" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Lightbox" Version="$(NuStreamDocsVersion)" />
@@ -47,10 +50,12 @@
     <PackageVersion Include="NuStreamDocs.Nav" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Optimize" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Privacy" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.ReadingTime" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Serve" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Sitemap" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.SmartSymbols" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Social" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.TableSort" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Theme.Material3" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Toc" Version="$(NuStreamDocsVersion)" />
   </ItemGroup>

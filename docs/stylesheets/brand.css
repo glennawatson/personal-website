@@ -164,6 +164,18 @@ body {
     font-weight: 600;
 }
 
+/* Estimated reading time under a post's heading. */
+.md-typeset .nd-reading-time {
+    margin: -0.6em 0 1.6em;
+    color: var(--md-default-fg-color--light);
+    font-size: 0.8rem;
+}
+
+/* The generated blog index and tag pages are lists, not articles, so they get no reading time. */
+.md-typeset .nd-reading-time:has(+ .md-post) {
+    display: none;
+}
+
 .md-typeset h2 {
     padding-bottom: 0.3em;
     border-bottom: 1px solid var(--gw-line);
@@ -187,7 +199,8 @@ body {
 }
 
 /* ----- Buttons: GitHub's flat buttons. ----- */
-.md-typeset .md-button {
+.md-typeset .md-button,
+.md-typeset .nd-button {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -201,27 +214,30 @@ body {
     transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.md-typeset .md-button:hover {
+.md-typeset .md-button:hover,
+.md-typeset .nd-button:hover {
     border-color: var(--gw-line-strong);
     background: var(--md-sys-color-surface-container-high);
     color: var(--md-sys-color-on-surface);
     text-decoration: none;
 }
 
-.md-typeset .md-button--primary {
+.md-typeset .md-button--primary,
+.md-typeset .nd-button--primary {
     border-color: transparent;
     background: var(--gw-blue-strong);
     color: #fff;
 }
 
-.md-typeset .md-button--primary:hover {
+.md-typeset .md-button--primary:hover,
+.md-typeset .nd-button--primary:hover {
     border-color: transparent;
     background: color-mix(in srgb, var(--gw-blue-strong) 85%, #fff);
     color: #fff;
 }
 
 /* ----- Pill badges, drawn like the badges on the GitHub profile README. ----- */
-.md-typeset .gw-pills {
+.md-typeset .nd-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
@@ -230,7 +246,7 @@ body {
     list-style: none;
 }
 
-.md-typeset .gw-pill {
+.md-typeset .nd-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -247,12 +263,12 @@ body {
     text-decoration: none;
 }
 
-.md-typeset a.gw-pill:hover {
+.md-typeset a.nd-pill:hover {
     border-color: var(--gw-blue);
     text-decoration: none;
 }
 
-.md-typeset .gw-pill b {
+.md-typeset .nd-pill b {
     padding-left: 0.45rem;
     border-left: 1px solid var(--gw-line);
     color: var(--gw-blue);
@@ -260,7 +276,7 @@ body {
 }
 
 /* Icons are inline Material Design SVGs inside an <i class="gw-glyph">, sized to the surrounding text. */
-.md-typeset .gw-glyph {
+.md-typeset .nd-glyph {
     display: inline-flex;
     flex: none;
     width: 1em;
@@ -269,14 +285,14 @@ body {
     vertical-align: -0.125em;
 }
 
-.md-typeset .gw-glyph svg {
+.md-typeset .nd-glyph svg {
     width: 100%;
     height: 100%;
     fill: currentColor;
 }
 
-.md-typeset .gw-pill i,
-.md-typeset .gw-pill svg {
+.md-typeset .nd-pill i,
+.md-typeset .nd-pill svg {
     width: 1em;
     font-size: 1rem;
     text-align: center;
@@ -292,7 +308,7 @@ body {
     padding: 0.28rem 0.45rem;
 }
 
-.md-typeset .gw-pill svg {
+.md-typeset .nd-pill svg {
     height: 0.85em;
     border-radius: 2px;
 }
@@ -368,11 +384,11 @@ body {
     color: var(--md-sys-color-on-surface);
 }
 
-.md-typeset .gw-hero .gw-pills {
+.md-typeset .gw-hero .nd-pills {
     margin-bottom: 1.5rem;
 }
 
-.md-typeset .gw-actions {
+.md-typeset .nd-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
@@ -395,27 +411,27 @@ body {
     object-fit: cover;
 }
 
-.md-typeset .gw-portrait .gw-pills {
+.md-typeset .gw-portrait .nd-pills {
     justify-content: center;
     margin-top: 1rem;
 }
 
 /* ----- Stats: plain numbers in bordered boxes. ----- */
-.md-typeset .gw-stats {
+.md-typeset .nd-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 0.75rem;
     margin: 0 0 3.5rem;
 }
 
-.md-typeset .gw-stat {
+.md-typeset .nd-stat {
     padding: 1.1rem 1.25rem;
     border: 1px solid var(--gw-line);
     border-radius: var(--gw-radius-lg);
     background: var(--gw-panel);
 }
 
-.md-typeset .gw-stat b {
+.md-typeset .nd-stat b {
     display: block;
     color: var(--md-sys-color-on-surface);
     font-size: 1.9rem;
@@ -424,7 +440,7 @@ body {
     line-height: 1.15;
 }
 
-.md-typeset .gw-stat span {
+.md-typeset .nd-stat span {
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.88rem;
 }
@@ -466,25 +482,26 @@ body {
 }
 
 /* ----- Cards: GitHub's repository cards. ----- */
-.md-typeset .gw-cards {
+.md-typeset .nd-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
     gap: 0.9rem;
 }
 
 /* Project grids hold up to three cards a row, so six projects make two even rows. */
-.md-typeset .gw-cards--three {
+.md-typeset .nd-cards--3 {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 
-.md-typeset .gw-pills + .gw-stats {
+.md-typeset .nd-pills + .nd-stats {
     margin-top: 1.25rem;
 }
 
-.md-typeset .gw-card {
+.md-typeset .nd-card {
     position: relative;
     display: flex;
     flex-direction: column;
+    gap: 0;
     padding: 1.15rem 1.2rem;
     border: 1px solid var(--gw-line);
     border-radius: var(--gw-radius-lg);
@@ -493,38 +510,38 @@ body {
     transition: border-color 0.15s ease;
 }
 
-.md-typeset a.gw-card {
+.md-typeset .nd-card__link {
     text-decoration: none;
 }
 
-.md-typeset a.gw-card:hover {
+.md-typeset .nd-card:has(.nd-card__link):hover {
     border-color: var(--gw-line-strong);
 }
 
-.md-typeset a.gw-card:hover h3 {
+.md-typeset .nd-card:has(.nd-card__link):hover .nd-card__title {
     color: var(--gw-blue);
     text-decoration: underline;
 }
 
-.md-typeset .gw-card h3 {
+.md-typeset .nd-card__title {
     margin: 0.6rem 0 0.35rem;
     font-size: 1.05rem;
     font-weight: 600;
 }
 
-.md-typeset .gw-card p {
+.md-typeset .nd-card p {
     margin: 0;
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.92rem;
     line-height: 1.55;
 }
 
-.md-typeset .gw-card .gw-pills {
+.md-typeset .nd-card .nd-pills {
     margin: auto 0 0;
     padding-top: 0.9rem;
 }
 
-.md-typeset .gw-card .gw-meta {
+.md-typeset .nd-card__meta {
     display: block;
     margin-top: auto;
     padding-top: 0.9rem;
@@ -532,7 +549,7 @@ body {
     font-size: 0.82rem;
 }
 
-.md-typeset .gw-icon {
+.md-typeset .nd-card__icon {
     display: inline-grid;
     place-items: center;
     width: 2.3rem;
@@ -546,14 +563,14 @@ body {
 }
 
 /* Each project's own logo, taken from its NuGet package icon or its repository. */
-.md-typeset img.gw-project-logo {
+.md-typeset img.nd-card__image {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 8px;
     object-fit: contain;
 }
 
-.md-typeset .gw-icon i {
+.md-typeset .nd-card__icon i {
     font-size: 1.15rem;
 }
 
@@ -582,9 +599,11 @@ body {
     list-style: none;
 }
 
-.md-typeset .gw-chips li {
+.md-typeset .gw-chips .nd-pill,
+.md-typeset .gw-card--feature .nd-pill {
     margin: 0;
     padding: 0.15rem 0.65rem;
+    border: 0;
     border-radius: 999px;
     background: color-mix(in srgb, var(--gw-blue) 12%, transparent);
     color: var(--gw-blue);
@@ -593,14 +612,14 @@ body {
 }
 
 /* ----- Career timeline: a plain line with dots, and an optional company logo. ----- */
-.md-typeset .gw-timeline {
+.md-typeset .nd-timeline {
     position: relative;
     margin: 0;
     padding: 0 0 0 1.75rem;
     list-style: none;
 }
 
-.md-typeset .gw-timeline::before {
+.md-typeset .nd-timeline::before {
     content: "";
     position: absolute;
     top: 0.5rem;
@@ -610,7 +629,7 @@ body {
     background: var(--gw-line);
 }
 
-.md-typeset .gw-timeline > li {
+.md-typeset .nd-timeline > li {
     position: relative;
     margin: 0 0 0.9rem;
     padding: 1rem 1.2rem;
@@ -619,7 +638,7 @@ body {
     background: var(--gw-panel);
 }
 
-.md-typeset .gw-timeline > li::before {
+.md-typeset .nd-timeline > li::before {
     content: "";
     position: absolute;
     top: 1.35rem;
@@ -631,17 +650,17 @@ body {
     background: var(--gw-line-strong);
 }
 
-.md-typeset .gw-timeline > li.gw-now::before {
+.md-typeset .nd-timeline > li.gw-now::before {
     background: var(--gw-orange);
 }
 
-.md-typeset .gw-timeline .gw-role {
+.md-typeset .nd-timeline .nd-timeline__entry {
     display: flex;
     gap: 0.85rem;
     align-items: flex-start;
 }
 
-.md-typeset .gw-timeline .gw-logo {
+.md-typeset .nd-timeline .nd-timeline__logo {
     flex: none;
     display: grid;
     place-items: center;
@@ -655,19 +674,19 @@ body {
     font-weight: 700;
 }
 
-.md-typeset .gw-timeline .gw-logo--text {
+.md-typeset .nd-timeline .nd-timeline__logo[data-text] {
     font-size: 0.8rem;
 }
 
-.md-typeset .gw-timeline .gw-logo.gw-c-microsoft { color: #4cc2ff; }
-.md-typeset .gw-timeline .gw-logo.gw-c-aws { color: #ff9900; }
+.md-typeset .nd-timeline .nd-timeline__logo:has(.gw-c-microsoft) { color: #4cc2ff; }
+.md-typeset .nd-timeline .nd-timeline__logo:has(.gw-c-aws) { color: #ff9900; }
 
-.md-typeset .gw-timeline h3 {
+.md-typeset .nd-timeline h3 {
     margin: 0;
     font-size: 1.05rem;
 }
 
-.md-typeset .gw-timeline .gw-when {
+.md-typeset .nd-timeline .nd-timeline__when {
     display: block;
     margin: 0.1rem 0 0.45rem;
     color: var(--md-sys-color-on-surface-variant);
@@ -675,8 +694,8 @@ body {
     font-weight: 600;
 }
 
-.md-typeset .gw-timeline p,
-.md-typeset .gw-timeline ul {
+.md-typeset .nd-timeline p,
+.md-typeset .nd-timeline ul {
     margin: 0.35rem 0 0;
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.93rem;
@@ -707,26 +726,13 @@ body {
     color: var(--md-sys-color-on-surface-variant);
 }
 
-.md-typeset .gw-cta .gw-actions {
+.md-typeset .gw-cta .nd-buttons {
     justify-content: center;
 }
 
 /* ----- Article pages. ----- */
 .md-content__inner {
     padding-bottom: 3rem;
-}
-
-.md-typeset .gw-update {
-    margin: 0 0 1.75rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--gw-line);
-    border-left: 3px solid var(--gw-orange);
-    border-radius: var(--gw-radius);
-    background: var(--gw-panel-muted);
-}
-
-.md-typeset .gw-update p {
-    margin: 0.25rem 0;
 }
 
 .md-typeset pre,
@@ -772,7 +778,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .md-typeset .md-button,
-    .md-typeset .gw-card,
+    .md-typeset .nd-card,
     .md-tabs__link {
         transition: none;
     }
@@ -807,20 +813,20 @@ body {
         width: 11rem;
     }
 
-    .md-typeset .gw-stats {
+    .md-typeset .nd-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.6rem;
     }
 
-    .md-typeset .gw-stat {
+    .md-typeset .nd-stat {
         padding: 0.9rem 1rem;
     }
 
-    .md-typeset .gw-stat b {
+    .md-typeset .nd-stat b {
         font-size: 1.5rem;
     }
 
-    .md-typeset .gw-stat span {
+    .md-typeset .nd-stat span {
         font-size: 0.8rem;
     }
 }

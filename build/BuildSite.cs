@@ -12,8 +12,11 @@
 #:package NuStreamDocs.Analytics
 #:package NuStreamDocs.Audit
 #:package NuStreamDocs.Blog
+#:package NuStreamDocs.Components
 #:package NuStreamDocs.Csp
+#:package NuStreamDocs.ExternalLinks
 #:package NuStreamDocs.Feed
+#:package NuStreamDocs.Images
 #:package NuStreamDocs.Highlight
 #:package NuStreamDocs.Icons.MaterialDesign
 #:package NuStreamDocs.Lightbox
@@ -22,10 +25,12 @@
 #:package NuStreamDocs.Nav
 #:package NuStreamDocs.Optimize
 #:package NuStreamDocs.Privacy
+#:package NuStreamDocs.ReadingTime
 #:package NuStreamDocs.Serve
 #:package NuStreamDocs.Sitemap
 #:package NuStreamDocs.SmartSymbols
 #:package NuStreamDocs.Social
+#:package NuStreamDocs.TableSort
 #:package NuStreamDocs.Theme.Material3
 #:package NuStreamDocs.Toc
 

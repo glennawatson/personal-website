@@ -6,17 +6,14 @@ tags: .NET, Code Signing, Cryptography
 
 # RFC 3161 timestamps with SignedCms in .NET
 
-<div class="gw-update" markdown>
+!!! note "Updated in 2026"
+    This version fixes three bugs in the original code:
 
-**Updated in 2026.** This version fixes three bugs in the original code:
+    - It added the timestamp through `SignerInfo.UnsignedAttributes`, which returns a copy, so the timestamp never reached the encoded signature. It now uses `AddUnsignedAttribute`.
+    - It called `CheckSignature(true)`, which checks only the signature and skips certificate validation. It now validates the signer's certificate chain.
+    - It mixed up the content and the signature when verifying a detached signature.
 
-- It added the timestamp through `SignerInfo.UnsignedAttributes`, which returns a copy, so the timestamp never reached the encoded signature. It now uses `AddUnsignedAttribute`.
-- It called `CheckSignature(true)`, which checks only the signature and skips certificate validation. It now validates the signer's certificate chain.
-- It mixed up the content and the signature when verifying a detached signature.
-
-The code also uses current .NET APIs, and I ran it against DigiCert's public timestamp authority. To use these types, reference the `System.Security.Cryptography.Pkcs` package.
-
-</div>
+    The code also uses current .NET APIs, and I ran it against DigiCert's public timestamp authority. To use these types, reference the `System.Security.Cryptography.Pkcs` package.
 
 I wanted to write my own Git signing tool, and I wanted its signatures to carry an RFC 3161 timestamp. A timestamp from a trusted authority proves when you signed something, so the signature stays valid after your certificate expires.
 
@@ -36,6 +33,7 @@ When I first wrote this the API had few examples, and most of the samples online
 
 The steps are:
 
+/// steps
 1. Create a `SignedCms` for the content you want to sign.
 1. Create a `CmsSigner` with your certificate.
 1. Add a PKCS #9 signing time.
@@ -44,6 +42,7 @@ The steps are:
 1. Create an `Rfc3161TimestampRequest` for the signature.
 1. Send the request to the timestamp authority and process the response.
 1. Add the timestamp token to the signer's unsigned attributes.
+///
 
 ### Create the SignedCms and CmsSigner
 
@@ -223,7 +222,7 @@ static bool? CheckTimestamp(SignerInfo signerInfo, DateTimeOffset notBefore, Dat
 
 ## Putting it all together
 
-```csharp
+```csharp title="TimestampedSignature.cs"
 using System;
 using System.Net.Http;
 using System.Net.Http.Headers;
