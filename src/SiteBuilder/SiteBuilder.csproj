@@ -24,8 +24,11 @@
     <PackageReference Include="NuStreamDocs.Analytics" />
     <PackageReference Include="NuStreamDocs.Audit" />
     <PackageReference Include="NuStreamDocs.Blog" />
+    <PackageReference Include="NuStreamDocs.Components" />
+    <PackageReference Include="NuStreamDocs.ExternalLinks" />
     <PackageReference Include="NuStreamDocs.Feed" />
     <PackageReference Include="NuStreamDocs.Csp" />
+    <PackageReference Include="NuStreamDocs.Images" />
     <PackageReference Include="NuStreamDocs.Highlight" />
     <PackageReference Include="NuStreamDocs.Icons.MaterialDesign" />
     <PackageReference Include="NuStreamDocs.Lightbox" />
@@ -34,10 +37,12 @@
     <PackageReference Include="NuStreamDocs.Nav" />
     <PackageReference Include="NuStreamDocs.Optimize" />
     <PackageReference Include="NuStreamDocs.Privacy" />
+    <PackageReference Include="NuStreamDocs.ReadingTime" />
     <PackageReference Include="NuStreamDocs.Serve" />
     <PackageReference Include="NuStreamDocs.Sitemap" />
     <PackageReference Include="NuStreamDocs.SmartSymbols" />
     <PackageReference Include="NuStreamDocs.Social" />
+    <PackageReference Include="NuStreamDocs.TableSort" />
     <PackageReference Include="NuStreamDocs.Theme.Material3" />
     <PackageReference Include="NuStreamDocs.Toc" />
   </ItemGroup>
