@@ -661,6 +661,7 @@ body {
     text-align: center;
 }
 
+.md-typeset .gw-cta h1,
 .md-typeset .gw-cta h2 {
     margin: 0 0 0.6rem;
     padding: 0;
@@ -702,7 +703,10 @@ body {
     border-radius: var(--gw-radius);
 }
 
+/* Images carry width and height so the page does not shift as they load; these let them shrink to fit narrow screens. */
 .md-typeset img {
+    max-width: 100%;
+    height: auto;
     border-radius: var(--gw-radius);
 }
 

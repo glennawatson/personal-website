@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <NuStreamDocsVersion>1.20.1</NuStreamDocsVersion>
+    <NuStreamDocsVersion>1.21.0</NuStreamDocsVersion>
     <RoslynCommonAnalyzersVersion>5.2.0</RoslynCommonAnalyzersVersion>
   </PropertyGroup>
 
@@ -15,6 +15,8 @@
   <ItemGroup>
     <PackageVersion Include="System.CommandLine" Version="3.0.0" />
     <PackageVersion Include="Refit" Version="17.1.0" />
+    <PackageVersion Include="TUnit" Version="1.90.2" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
   </ItemGroup>
 
   <Choose>
@@ -32,6 +34,8 @@
 
   <ItemGroup>
     <PackageVersion Include="NuStreamDocs" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Analytics" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Audit" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Blog" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Feed" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Highlight" Version="$(NuStreamDocsVersion)" />

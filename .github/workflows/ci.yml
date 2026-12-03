@@ -30,9 +30,27 @@ jobs:
       SNYK_ORG_ID: ${{ secrets.SNYK_ORG_ID }}
     with:
       srcFolder: '.'
-      solutionFile: build/BuildSite.cs
-      performTests: false
+      solutionFile: PersonalWebsite.slnx
+      performTests: true
       sonarExclusions: 'site/**,docs/images/**'
+
+  strict:
+    name: Strict site build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - name: Setup .NET Environment
+        uses: glennawatson/actions-common/.github/actions/dotnet-environment@33756b2dabd8a733981320d33a4e08a05dee660e # main
+        with:
+          stamp-version: 'false'
+
+      - name: Build the site in strict mode
+        run: dotnet run --file build/BuildSite.cs -c Release -- build --strict
 
   codeql:
     name: CodeQL
@@ -54,7 +72,7 @@ jobs:
   ci-result:
     name: ci-result
     if: always()
-    needs: [build, codeql]
+    needs: [build, strict, codeql]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
