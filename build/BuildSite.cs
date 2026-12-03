@@ -12,6 +12,7 @@
 #:package NuStreamDocs.Analytics
 #:package NuStreamDocs.Audit
 #:package NuStreamDocs.Blog
+#:package NuStreamDocs.Csp
 #:package NuStreamDocs.Feed
 #:package NuStreamDocs.Highlight
 #:package NuStreamDocs.Icons.MaterialDesign
@@ -19,6 +20,7 @@
 #:package NuStreamDocs.LinkValidator
 #:package NuStreamDocs.MarkdownExtensions
 #:package NuStreamDocs.Nav
+#:package NuStreamDocs.Optimize
 #:package NuStreamDocs.Privacy
 #:package NuStreamDocs.Serve
 #:package NuStreamDocs.Sitemap

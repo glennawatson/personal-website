@@ -14,6 +14,7 @@ using NuStreamDocs.Audit;
 using NuStreamDocs.Blog;
 using NuStreamDocs.Building;
 using NuStreamDocs.Common;
+using NuStreamDocs.Csp;
 using NuStreamDocs.Feed;
 using NuStreamDocs.Highlight;
 using NuStreamDocs.Icons.MaterialDesign;
@@ -22,6 +23,7 @@ using NuStreamDocs.LinkValidator;
 using NuStreamDocs.Links;
 using NuStreamDocs.MarkdownExtensions;
 using NuStreamDocs.Nav;
+using NuStreamDocs.Optimize;
 using NuStreamDocs.Privacy;
 using NuStreamDocs.Serve;
 using NuStreamDocs.Sitemap;
@@ -148,17 +150,25 @@ internal static class SiteBuilder
     /// <param name="options">The default privacy options.</param>
     /// <returns>The site's privacy options.</returns>
     /// <remarks>
-    /// Naming the host leaves outbound links and the analytics beacon alone. The URL pattern also matches jsDelivr's
-    /// /npm/package@version/ addresses, whose '@' NuStreamDocs 1.21.0 misreads when it extracts the host. The download
-    /// cache lives outside site/, and the audit manifest is off, so neither is deployed.
+    /// Naming the host leaves outbound links and the analytics beacon alone. The download cache lives outside site/,
+    /// and the audit manifest is off, so neither is deployed.
     /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static PrivacyOptions ConfigurePrivacy(PrivacyOptions options) =>
         options
             .AddHostsAllowed("cdn.jsdelivr.net"u8)
-            .AddUrlIncludePatterns("https://cdn.jsdelivr.net/*"u8)
             .WithCacheDirectory(RootDirectory / ".cache" / "privacy")
             .WithAuditManifestPath(""u8);
+
+    /// <summary>Limits each page to its own files, its hashed inline scripts and the Cloudflare analytics beacon.</summary>
+    /// <param name="options">The default policy options.</param>
+    /// <returns>The site's policy options.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static CspOptions ConfigureCsp(CspOptions options) =>
+        options
+            .AllowSource("script-src"u8, "https://static.cloudflareinsights.com"u8)
+            .AllowSource("connect-src"u8, "'self'"u8)
+            .AllowSource("connect-src"u8, "https://cloudflareinsights.com"u8);
 
     /// <summary>Configures the builder shared by the build and serve verbs.</summary>
     /// <param name="logger">Logger for the build, the preview server and the link validator.</param>
@@ -205,6 +215,8 @@ internal static class SiteBuilder
                 [.. "Articles on .NET, open source, code signing and engineering."u8],
                 (PathSegment)PostsFolder))
             .UsePrivacy(ConfigurePrivacy)
+            .UseCsp(ConfigureCsp)
+            .UseHtmlMinify()
             .UseLinkValidator(LinkValidatorOptions.Default with { StrictInternal = true }, logger);
     }
 }

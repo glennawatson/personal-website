@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <NuStreamDocsVersion>1.21.0</NuStreamDocsVersion>
+    <NuStreamDocsVersion>2.0.0</NuStreamDocsVersion>
     <RoslynCommonAnalyzersVersion>5.2.0</RoslynCommonAnalyzersVersion>
   </PropertyGroup>
 
@@ -38,12 +38,14 @@
     <PackageVersion Include="NuStreamDocs.Audit" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Blog" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Feed" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Csp" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Highlight" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Icons.MaterialDesign" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Lightbox" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.LinkValidator" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.MarkdownExtensions" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Nav" Version="$(NuStreamDocsVersion)" />
+    <PackageVersion Include="NuStreamDocs.Optimize" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Privacy" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Serve" Version="$(NuStreamDocsVersion)" />
     <PackageVersion Include="NuStreamDocs.Sitemap" Version="$(NuStreamDocsVersion)" />

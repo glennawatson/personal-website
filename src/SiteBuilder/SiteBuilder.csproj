@@ -25,12 +25,14 @@
     <PackageReference Include="NuStreamDocs.Audit" />
     <PackageReference Include="NuStreamDocs.Blog" />
     <PackageReference Include="NuStreamDocs.Feed" />
+    <PackageReference Include="NuStreamDocs.Csp" />
     <PackageReference Include="NuStreamDocs.Highlight" />
     <PackageReference Include="NuStreamDocs.Icons.MaterialDesign" />
     <PackageReference Include="NuStreamDocs.Lightbox" />
     <PackageReference Include="NuStreamDocs.LinkValidator" />
     <PackageReference Include="NuStreamDocs.MarkdownExtensions" />
     <PackageReference Include="NuStreamDocs.Nav" />
+    <PackageReference Include="NuStreamDocs.Optimize" />
     <PackageReference Include="NuStreamDocs.Privacy" />
     <PackageReference Include="NuStreamDocs.Serve" />
     <PackageReference Include="NuStreamDocs.Sitemap" />
