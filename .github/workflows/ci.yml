@@ -19,16 +19,11 @@ concurrency:
 jobs:
   website:
     name: Website
+    # Builds only. Deploying is in deploy.yml, so CI never touches the Cloudflare secrets.
     uses: glennawatson/actions-common/.github/workflows/workflow-common-static-site.yml@f0b1a129f7847c9587597bc08fc507416b3cc886 # main
-    # The deploy job reads the Cloudflare secrets from the production environment, which only main can use.
-    secrets: inherit
     with:
       builder: build/BuildSite.cs
       lfs: true
-      # The weekly schedule only refreshes CodeQL, so it builds the site but never deploys it.
-      deploy: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
-      cloudflareProjectName: glennwatson
-      environmentUrl: https://www.glennwatson.net
 
   codeql:
     name: CodeQL
