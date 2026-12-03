@@ -15,8 +15,6 @@ html[data-gw-scheme="default"] body {
     --gw-panel-muted: #f6f8fa;
     --gw-line: #d0d7de;
     --gw-line-strong: #8c959f;
-    --gw-grid: rgb(31 35 40 / 4%);
-    --gw-wash: rgb(9 105 218 / 7%);
     --md-sys-color-primary: #0969da;
     --md-sys-color-on-primary: #ffffff;
     --md-sys-color-primary-container: #ddf4ff;
@@ -47,8 +45,6 @@ html:not([data-gw-scheme="default"]) body {
     --gw-panel-muted: #161b22;
     --gw-line: #30363d;
     --gw-line-strong: #6e7681;
-    --gw-grid: rgb(240 246 252 / 3%);
-    --gw-wash: rgb(88 166 255 / 6%);
     --md-sys-color-primary: #58a6ff;
     --md-sys-color-on-primary: #0d1117;
     --md-sys-color-primary-container: #0c2d6b;
@@ -77,21 +73,9 @@ html:not([data-gw-scheme="default"]) body {
     --md-code-font: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-/* ----- Page background: one faint wash at the top over a quiet grid. No animation. ----- */
+/* ----- Page background: one plain colour. ----- */
 body {
     background: var(--gw-bg);
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(60rem 28rem at 50% -12rem, var(--gw-wash), transparent 70%),
-        linear-gradient(var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px,
-        linear-gradient(90deg, var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px;
 }
 
 .md-container,
