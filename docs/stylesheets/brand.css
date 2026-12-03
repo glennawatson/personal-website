@@ -145,14 +145,18 @@ body {
 }
 
 .md-tabs__link:hover {
-    background: var(--md-sys-color-surface-container-high);
+    background-color: var(--md-sys-color-surface-container-high);
 }
 
-/* The active tab gets GitHub's orange underline instead of a filled pill. */
+/* The active tab gets one blue gradient underline. The theme's own underline is hidden so the two do not stack. */
 .md-tabs__item--active > .md-tabs__link {
     color: var(--md-sys-color-on-surface);
     font-weight: 600;
-    box-shadow: inset 0 -2px 0 #fd8c73;
+    border-bottom-color: transparent;
+    background-image: linear-gradient(90deg, var(--gw-blue-strong), var(--gw-blue));
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 2px;
 }
 
 /* ----- Typography. ----- */
