@@ -1,6 +1,5 @@
 name: Deploy
 
-# Deploys main to Cloudflare Pages. The branch ruleset requires CI to pass before anything reaches main.
 on:
   push:
     branches: [ main ]
@@ -9,20 +8,12 @@ on:
 permissions:
   contents: read
 
-# One deploy at a time, and a deploy already running finishes before the next starts.
-concurrency:
-  group: deploy-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
-  website:
-    name: Website
-    # No secrets are passed. The shared deploy job names the production environment, so it reads the Cloudflare
-    # secrets from that environment itself, and the environment only allows main.
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-static-site.yml@f0b1a129f7847c9587597bc08fc507416b3cc886 # main
+  deploy:
+    name: Deploy
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-cloudflare-pages-deploy.yml@67e4741b1ee234011e726244d0f278c456406f16 # main
     with:
       builder: build/BuildSite.cs
       lfs: true
-      deploy: true
       cloudflareProjectName: glennwatson
       environmentUrl: https://www.glennwatson.net

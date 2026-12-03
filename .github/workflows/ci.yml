@@ -17,13 +17,16 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  website:
-    name: Website
-    # Builds only. Deploying is in deploy.yml, so CI never touches the Cloudflare secrets.
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-static-site.yml@f0b1a129f7847c9587597bc08fc507416b3cc886 # main
+  build:
+    name: Build
+    permissions:
+      contents: read
+      actions: write
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@33756b2dabd8a733981320d33a4e08a05dee660e # main
     with:
-      builder: build/BuildSite.cs
-      lfs: true
+      srcFolder: '.'
+      solutionFile: build/BuildSite.cs
+      performTests: false
 
   codeql:
     name: CodeQL
@@ -61,7 +64,7 @@ jobs:
   ci-result:
     name: ci-result
     if: always()
-    needs: [website, codeql, sonarcloud]
+    needs: [build, codeql, sonarcloud]
     runs-on: ubuntu-latest
     permissions: {}
     steps:

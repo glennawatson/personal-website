@@ -56,7 +56,7 @@ Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish the
 
 | Job | What it does |
 | --- | --- |
-| Website | Builds the site and checks every internal link. It never deploys. |
+| Build | Compiles the site builder on Linux and Windows with the standard C# build. It never deploys. |
 | CodeQL | Scans the site builder's C#, the site's JavaScript and the workflows. It also runs weekly. |
 | SonarCloud | Analyzes the site builder's code quality. |
 | ci-result | Fails when any other job failed, so it is the one check to require. |
@@ -67,7 +67,7 @@ Renovate keeps the NuGet packages and the pinned workflow commits up to date.
 
 A separate workflow, [`deploy.yml`](.github/workflows/deploy.yml), deploys the site to the `glennwatson` Cloudflare Pages project. It runs on a push to `main`, which the branch ruleset only allows once CI passes, or when started by hand.
 
-Only the deploy job can read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. They live in the `production` environment, which only `main` can use, and no workflow passes or inherits them.
+It calls the shared deploy workflow, which generates the site in one job and uploads it from another. Only the upload job can read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. They live in the `production` environment, which only `main` can use, and no workflow passes or inherits them.
 
 Cloudflare redirect rules send `glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` to `www.glennwatson.net`. Cloudflare Web Analytics counts visits without cookies.
 
