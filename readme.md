@@ -1,6 +1,7 @@
 # glennwatson.net
 
 [![CI](https://github.com/glennawatson/personal-website/actions/workflows/ci.yml/badge.svg)](https://github.com/glennawatson/personal-website/actions/workflows/ci.yml)
+[![Deploy](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml)
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fwww.glennwatson.net&label=www.glennwatson.net)](https://www.glennwatson.net)
 [![Hosted on Cloudflare Pages](https://img.shields.io/badge/hosted%20on-Cloudflare%20Pages-F38020?logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com/)
 [![Built with NuStreamDocs](https://img.shields.io/badge/built%20with-NuStreamDocs-512BD4?logo=dotnet)](https://github.com/glennawatson/NuStreamDocs)
@@ -51,11 +52,11 @@ Keep unfinished articles in `drafts/`. Move them to `docs/posts/` to publish the
 
 ## Continuous integration
 
-One workflow, [`ci.yml`](.github/workflows/ci.yml), runs on every pull request and every push to `main`. Each job calls a shared workflow from [actions-common](https://github.com/glennawatson/actions-common):
+[`ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`. Each job calls a shared workflow from [actions-common](https://github.com/glennawatson/actions-common):
 
 | Job | What it does |
 | --- | --- |
-| Website | Builds the site. On `main` it also deploys it. |
+| Build | Compiles the site builder on Linux and Windows with the standard C# build. It never deploys. |
 | CodeQL | Scans the site builder's C#, the site's JavaScript and the workflows. It also runs weekly. |
 | SonarCloud | Analyzes the site builder's code quality. |
 | ci-result | Fails when any other job failed, so it is the one check to require. |
@@ -64,7 +65,9 @@ Renovate keeps the NuGet packages and the pinned workflow commits up to date.
 
 ## Deploy
 
-A push to `main` deploys the site to the `glennwatson` Cloudflare Pages project. The deploy reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the `production` environment, which only `main` can use. Pull requests and the weekly scan build the site but never deploy it.
+A separate workflow, [`deploy.yml`](.github/workflows/deploy.yml), deploys the site to the `glennwatson` Cloudflare Pages project. It runs on a push to `main`, which the branch ruleset only allows once CI passes, or when started by hand.
+
+One job generates the site, and a second uploads it with Cloudflare's `wrangler-action`. Only the upload job can read `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. They live in the `production` environment, which only `main` can use, and no workflow passes or inherits them.
 
 Cloudflare redirect rules send `glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` to `www.glennwatson.net`. Cloudflare Web Analytics counts visits without cookies.
 
