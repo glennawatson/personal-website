@@ -20,7 +20,8 @@ The site is static HTML. A small C# program builds it from Markdown with [NuStre
 | `docs/stylesheets/`, `docs/javascripts/` | The brand stylesheet and script. |
 | `docs/_headers`, `docs/_redirects` | Cloudflare Pages security headers and redirects for old addresses. |
 | `drafts/` | Articles that are not published yet. |
-| `build/` | The site builder, a C# file-based app. |
+| `build/` | The site builder, a C# file-based app, and the nightly stats updater. |
+| `src/SiteBuilder/`, `tests/BuildSite.Tests/` | A project that compiles the site builder's code, and its tests. |
 
 ## Build and preview
 
@@ -34,7 +35,9 @@ The site is static HTML. A small C# program builds it from Markdown with [NuStre
 
 The preview runs at <http://127.0.0.1:8000> and rebuilds when a file changes. Pass `--port` to use another port.
 
-To build once, run `dotnet run --file build/BuildSite.cs -- build`. It writes the site to `site/`. The build checks every internal link and fails on a broken one. Add `--strict` to also audit every page, for example for images without a width and height or headings that skip a level, and fail on any finding.
+To build once, run `dotnet run --file build/BuildSite.cs -- build`. It writes the site to `site/`. The build checks every internal link and fails on a broken one. Add `--strict` to also audit every page, for example for images without a width and height or headings that skip a level, and fail on any finding. Pass `--output` to write the site somewhere else.
+
+To run the tests, run `dotnet test --solution PersonalWebsite.slnx`. They build the real pages in strict mode.
 
 ## Write an article
 

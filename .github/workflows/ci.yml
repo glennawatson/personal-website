@@ -30,8 +30,8 @@ jobs:
       SNYK_ORG_ID: ${{ secrets.SNYK_ORG_ID }}
     with:
       srcFolder: '.'
-      solutionFile: build/BuildSite.cs
-      performTests: false
+      solutionFile: PersonalWebsite.slnx
+      performTests: true
       sonarExclusions: 'site/**,docs/images/**'
 
   strict:
