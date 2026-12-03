@@ -1,4 +1,4 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/1c23b1d5-a9af-440d-b36d-41a3d2dad286/deploy-status)](https://app.netlify.com/sites/glennawatson/deploys)
+[![Deploy website](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml/badge.svg)](https://github.com/glennawatson/personal-website/actions/workflows/deploy.yml)
 
 # glennwatson.net
 
@@ -34,3 +34,9 @@ Published: YYYY-MM-DD
 Tags: First tag, Second tag
 ---
 ```
+
+## Deploy
+
+Every push to `main` builds the site and deploys it to the `glennwatson` Cloudflare Pages project.
+The deploy reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the `production` environment, which only `main` can use.
+`glennwatson.net`, `glennwatson.com` and `www.glennwatson.com` redirect to `www.glennwatson.net` through Cloudflare redirect rules.
