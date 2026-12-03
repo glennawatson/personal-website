@@ -36,6 +36,12 @@
       "matchStrings": ["(?m)^#:sdk\\s+(?<depName>[^@\\s]+)@(?<currentValue>\\S+)"],
       "datasourceTemplate": "nuget",
       "depTypeTemplate": "msbuild-sdk"
+    },
+    {
+      "description": "Versions a workflow pins on the line after a # renovate: datasource=... depName=... comment, such as the Wrangler version in deploy.yml.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+:\\s*['\"]?(?<currentValue>[^'\"\\s]+)"]
     }
   ],
   "vulnerabilityAlerts": {
