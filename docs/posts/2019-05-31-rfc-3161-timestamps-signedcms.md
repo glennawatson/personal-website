@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: RFC 3161 timestamps with SignedCms in .NET
-Description: Sign data with SignedCms, add a trusted RFC 3161 timestamp from a timestamp authority, and verify both the signature and the timestamp in .NET.
-Author: Glenn Watson
-Published: 2019-05-31
-Tags: .NET, Code Signing, Cryptography
+title: RFC 3161 timestamps with SignedCms in .NET
+description: Sign data with SignedCms, add a trusted RFC 3161 timestamp from a timestamp authority, and verify both the signature and the timestamp in .NET.
+tags: .NET, Code Signing, Cryptography
 ---
 
 # RFC 3161 timestamps with SignedCms in .NET

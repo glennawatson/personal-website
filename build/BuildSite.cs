@@ -1,7 +1,37 @@
+#!/usr/bin/env -S dotnet run --file
+#:property TargetFramework=net11.0
+#:property ImplicitUsings=disable
+#:property GenerateDocumentationFile=true
+#:property TreatWarningsAsErrors=true
+#:property PublishAot=false
+#:include ColorSchemeHeadScript.cs
+#:include CloudflareWebAnalytics.cs
+#:package System.CommandLine
+#:package Microsoft.Extensions.Logging.Console
+#:package NuStreamDocs
+#:package NuStreamDocs.Blog
+#:package NuStreamDocs.Feed
+#:package NuStreamDocs.Highlight
+#:package NuStreamDocs.Icons.FontAwesome
+#:package NuStreamDocs.Icons.MaterialDesign
+#:package NuStreamDocs.Lightbox
+#:package NuStreamDocs.LinkValidator
+#:package NuStreamDocs.MarkdownExtensions
+#:package NuStreamDocs.Nav
+#:package NuStreamDocs.Serve
+#:package NuStreamDocs.Sitemap
+#:package NuStreamDocs.SmartSymbols
+#:package NuStreamDocs.Social
+#:package NuStreamDocs.Theme.Material3
+#:package NuStreamDocs.Toc
+
 // Copyright (c) Glenn Watson. All rights reserved.
 // Glenn Watson licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+// Builds and previews glennwatson.net. Run from the repository root:
+//   dotnet run --file build/BuildSite.cs -- build
+//   dotnet run --file build/BuildSite.cs -- serve --port 8000
 using System;
 using System.CommandLine;
 using System.IO;
@@ -17,8 +47,8 @@ using NuStreamDocs.Highlight;
 using NuStreamDocs.Icons.FontAwesome;
 using NuStreamDocs.Icons.MaterialDesign;
 using NuStreamDocs.Lightbox;
-using NuStreamDocs.Links;
 using NuStreamDocs.LinkValidator;
+using NuStreamDocs.Links;
 using NuStreamDocs.MarkdownExtensions;
 using NuStreamDocs.Nav;
 using NuStreamDocs.Serve;
@@ -31,7 +61,7 @@ using NuStreamDocs.Toc;
 namespace GlennWatson.Website;
 
 /// <summary>Builds and previews glennwatson.net.</summary>
-internal static class Program
+internal static class BuildSite
 {
     /// <summary>Folder holding the Markdown pages and assets.</summary>
     private const string DocsFolder = "docs";
@@ -44,6 +74,9 @@ internal static class Program
 
     /// <summary>Default port for the preview server.</summary>
     private const int DefaultPort = 8000;
+
+    /// <summary>Gets the site and author name.</summary>
+    private static ReadOnlySpan<byte> SiteName => "Glenn Watson"u8;
 
     /// <summary>Gets the public site address.</summary>
     private static ReadOnlySpan<byte> SiteUrl => "https://www.glennwatson.net"u8;
@@ -81,7 +114,8 @@ internal static class Program
     private static async Task<int> RunBuildAsync(CancellationToken cancellationToken)
     {
         using var loggerFactory = CreateLoggerFactory();
-        await ConfigureBuilder(loggerFactory).BuildAsync(cancellationToken).ConfigureAwait(false);
+        var logger = loggerFactory.CreateLogger(typeof(BuildSite));
+        await ConfigureBuilder(logger).BuildAsync(cancellationToken).ConfigureAwait(false);
         return 0;
     }
 
@@ -92,49 +126,53 @@ internal static class Program
     private static async Task<int> RunServeAsync(int port, CancellationToken cancellationToken)
     {
         using var loggerFactory = CreateLoggerFactory();
-        await ConfigureBuilder(loggerFactory)
-            .WatchAndServeAsync(opts => opts with { Port = port }, loggerFactory.CreateLogger<DocBuilder>(), cancellationToken)
+        var logger = loggerFactory.CreateLogger(typeof(BuildSite));
+        await ConfigureBuilder(logger)
+            .WatchAndServeAsync(opts => opts with { Port = port }, logger, cancellationToken)
             .ConfigureAwait(false);
         return 0;
     }
 
     /// <summary>Creates the console logger used by the build.</summary>
     /// <returns>The logger factory.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static ILoggerFactory CreateLoggerFactory() =>
         LoggerFactory.Create(static logging => logging.AddSimpleConsole(static opts => opts.SingleLine = true).SetMinimumLevel(LogLevel.Information));
 
-    /// <summary>Resolves the repository root from <c>build/Program.cs</c>.</summary>
+    /// <summary>Resolves the repository root from <c>build/BuildSite.cs</c>.</summary>
     /// <param name="programPath">Compiler-supplied path of this file.</param>
     /// <returns>The repository root.</returns>
     private static DirectoryPath ResolveRoot([CallerFilePath] string programPath = "") =>
         (DirectoryPath)Path.GetFullPath("..", Path.GetDirectoryName(programPath)!);
 
     /// <summary>Configures the builder shared by the build and serve verbs.</summary>
-    /// <param name="loggerFactory">Logger factory.</param>
+    /// <param name="logger">Logger for the build, the preview server and the link validator.</param>
     /// <returns>The configured builder.</returns>
-    private static DocBuilder ConfigureBuilder(ILoggerFactory loggerFactory)
+    private static DocBuilder ConfigureBuilder(ILogger logger)
     {
         var docs = RootDirectory / DocsFolder;
         return new DocBuilder()
             .WithInput(docs.Value)
             .WithOutput((RootDirectory / SiteFolder).Value)
-            .WithLogger(loggerFactory.CreateLogger<DocBuilder>())
-            .WithSiteName("Glenn Watson"u8)
+            .WithLogger(logger)
+            .WithSiteName(SiteName)
             .WithSiteUrl(SiteUrl)
-            .WithSiteAuthor("Glenn Watson"u8)
+            .WithSiteAuthor(SiteName)
             .UseDirectoryUrls()
             .AddExtraCss((FilePath)(docs / "stylesheets" / "brand.css").Value)
             .AddExtraJs((FilePath)(docs / "javascripts" / "brand.js").Value)
             .UseMaterial3Theme(
                 static opts => opts
-                    .WithSiteName("Glenn Watson"u8)
+                    .WithSiteName(SiteName)
                     .WithLogo("images/glenn-watson.jpg"u8)
                     .WithSiteUrl(SiteUrl)
                     .WithRepoUrl("https://github.com/glennawatson"u8)
                     .WithFavicon("/favicon.ico"u8)
-                    .WithCopyrightHtml(FooterHtml.ToArray()),
+                    .WithCopyrightHtml(FooterHtml),
                 new MdiIconResolver())
             .UseFontAwesome()
+            .UsePlugin(new ColorSchemeHeadScript())
+            .UsePlugin(new CloudflareWebAnalytics())
             .UseNav(static opts => (opts with { Tabs = true, Prune = true }).AddExcludes((GlobPattern)"404.md"))
             .UseToc()
             .UseHighlight(HighlightOptions.Default with { CopyButton = true })
@@ -147,9 +185,9 @@ internal static class Program
             .UseWyamBlog(new((PathSegment)PostsFolder, "Writing"u8.ToArray()))
             .UseFeed(new(
                 [.. SiteUrl],
-                [.. "Glenn Watson"u8],
+                [.. SiteName],
                 [.. "Articles on .NET, open source, code signing and engineering."u8],
                 (PathSegment)PostsFolder))
-            .UseLinkValidator(LinkValidatorOptions.Default with { StrictInternal = true }, loggerFactory.CreateLogger<LinkValidatorPlugin>());
+            .UseLinkValidator(LinkValidatorOptions.Default with { StrictInternal = true }, logger);
     }
 }

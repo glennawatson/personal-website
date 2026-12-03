@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: .NET Foundation problems and solutions
-Description: What the ReactiveUI maintainers ran into with the .NET Foundation in 2021, from release signing to GitHub Enterprise and NuGet, and how we worked around it.
-Author: Glenn Watson
-Published: 2021-10-05
-Tags: .NET Foundation, Open Source
+title: .NET Foundation problems and solutions
+description: What the ReactiveUI maintainers ran into with the .NET Foundation in 2021, from release signing to GitHub Enterprise and NuGet, and how we worked around it.
+tags: .NET Foundation, Open Source
 ---
 
 # .NET Foundation problems and solutions

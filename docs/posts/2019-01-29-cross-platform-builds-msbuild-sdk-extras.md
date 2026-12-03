@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: Cross-platform builds with MSBuild.Sdk.Extras and Xamarin
-Description: How ReactiveUI targeted .NET Standard, .NET Framework, UWP and every Xamarin platform from one SDK-style project, with a folder per platform instead of #if blocks.
-Author: Glenn Watson
-Published: 2019-01-29
-Tags: .NET, MSBuild, Xamarin
+title: Cross-platform builds with MSBuild.Sdk.Extras and Xamarin
+description: How ReactiveUI targeted .NET Standard, .NET Framework, UWP and every Xamarin platform from one SDK-style project, with a folder per platform instead of #if blocks.
+tags: .NET, MSBuild, Xamarin
 ---
 
 # Cross-platform builds with MSBuild.Sdk.Extras and Xamarin

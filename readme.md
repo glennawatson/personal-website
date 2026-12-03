@@ -15,23 +15,20 @@ The source for [glennwatson.net](https://www.glennwatson.net), built with [NuStr
 Install the .NET 11 SDK, then run from the repository root:
 
 ```sh
-dotnet run --project build/PersonalWebsite.csproj -f net11.0 -- serve
+dotnet run --file build/BuildSite.cs -- serve
 ```
 
 The preview runs at <http://127.0.0.1:8000> and rebuilds when a file changes. Use `build` instead of `serve` to write the site to `site/`.
 
 ## Write an article
 
-Add `docs/posts/YYYY-MM-DD-slug.md` with this front matter:
+Add `docs/posts/YYYY-MM-DD-slug.md`. The file name sets the date and the address. Start the file with this front matter, then the article's `# Heading`:
 
 ```yaml
 ---
-NoTitle: true
-Title: The article title
-Description: One sentence for search results and link previews.
-Author: Glenn Watson
-Published: YYYY-MM-DD
-Tags: First tag, Second tag
+title: The article title
+description: One sentence for search results and link previews.
+tags: First tag, Second tag
 ---
 ```
 
