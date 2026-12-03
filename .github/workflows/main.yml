@@ -32,7 +32,7 @@ jobs:
 
       # The build runs the link validator in strict mode, so a broken internal link fails this step.
       - name: Build the site
-        run: dotnet run --project build/PersonalWebsite.csproj -c Release -f net11.0 -- build
+        run: dotnet run --file build/BuildSite.cs -c Release -- build
 
       - name: Upload the site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

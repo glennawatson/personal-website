@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: Sign your GitHub commits with a code signing certificate and a YubiKey
-Description: Store an X.509 code signing certificate on a YubiKey and use smimesign so every Git commit shows as verified on GitHub.
-Author: Glenn Watson
-Published: 2019-05-31
-Tags: Code Signing, YubiKey, Git
+title: Sign your GitHub commits with a code signing certificate and a YubiKey
+description: Store an X.509 code signing certificate on a YubiKey and use smimesign so every Git commit shows as verified on GitHub.
+tags: Code Signing, YubiKey, Git
 ---
 
 # Sign your GitHub commits with a code signing certificate and a YubiKey

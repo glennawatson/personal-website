@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: Lessons from streaming bytes in NuStreamDocs
-Description: How NuStreamDocs turns Markdown into HTML without creating garbage, the modern .NET APIs that make it possible, and how it compares with Markdig on a real set of documents.
-Author: Glenn Watson
-Published: 2026-12-03
-Tags: .NET, Performance, NuStreamDocs
+title: Lessons from streaming bytes in NuStreamDocs
+description: How NuStreamDocs turns Markdown into HTML without creating garbage, the modern .NET APIs that make it possible, and why other site generators trade speed for other strengths.
+tags: .NET, Performance, NuStreamDocs
 ---
 
 # Lessons from streaming bytes in NuStreamDocs
@@ -16,8 +13,10 @@ This post covers what I learned following that rule, the .NET APIs that make it 
 **The short version:** the core of NuStreamDocs builds the 211-page ReactiveUI website in about 11 milliseconds.
 In its own benchmarks, the parser, the renderer and the syntax highlighter make no allocations at all.
 An allocation is when a program asks for a new piece of memory to hold something, such as a string or an array.
-On the same real documents, it builds a whole site 17 times faster than MkDocs, 29 times faster than Statiq and 52 times faster than Zensical.
+On the same 337 real pages, it built a whole site in about 150 milliseconds, where MkDocs, Zensical and Statiq took between 1.5 and 7.6 seconds.
 It also turns Markdown into HTML about three times faster than Markdig, a popular and well-optimised .NET Markdown engine, and allocates more than 100 times less memory.
+Those tools are slower for real reasons, and most of those reasons buy them something NuStreamDocs does not have.
+The second half of this post looks at why, using their source code.
 
 ## Why allocations matter
 
@@ -198,30 +197,121 @@ MkDocs is the Python site generator most documentation sites use.
 Zensical is a newer Python and Rust generator from the team behind Material for MkDocs.
 Statiq is a .NET site generator, and it built this site before NuStreamDocs did.
 
-Each tool built the same 337 ReactiveUI pages with its default settings and no extra plugins.
-NuStreamDocs, MkDocs and Zensical used their default themes, and Statiq used no theme.
-Each build started the tool as a new program, so the time includes start-up, which is what you wait for at the command line.
-The output folder was deleted before every build, so no tool could reuse an earlier one.
-For Zensical I also passed `--clean`, which clears its own cache.
+A single build time hides two different costs.
+The fixed cost is what a tool pays before it renders anything: starting the runtime, loading code and reading settings.
+The per-page cost is what each extra page adds.
+To separate them, I built each site twice: once with one page, and once with all 337 ReactiveUI pages.
+The difference between the two, divided by 336, is the cost of one extra page.
 
-| Tool | Average build | Spread | Compared with NuStreamDocs |
+Each build started the tool as a new program, so the time includes start-up, which is what you wait for at the command line.
+The output folder was deleted before every build.
+"Clean" means I also cleared the tool's own cache, and "warm cache" means I left it in place.
+All the tools ran in one session on the same machine, so the rows can be compared with each other.
+
+| Tool | 1 page | 337 pages | Each extra page |
 | --- | --: | --: | --: |
-| NuStreamDocs 1.20.1 | 148 ms | ±9 ms | |
-| MkDocs 1.6.1 | 2,603 ms | ±23 ms | 17.6 times slower |
-| Statiq.Web 1.0.0-beta.60 | 4,285 ms | ±217 ms | 29 times slower |
-| Zensical 0.0.63 | 7,661 ms | ±76 ms | 52 times slower |
+| NuStreamDocs 1.20.1 | 99 ms | 147 ms | 0.14 ms |
+| NuStreamDocs, with extensions, highlighting and contents | 132 ms | 221 ms | 0.27 ms |
+| MkDocs 1.6.1 | 113 ms | 2,583 ms | 7.35 ms |
+| Zensical 0.0.63, default settings, clean | 332 ms | 7,605 ms | 21.64 ms |
+| Zensical, default settings, warm cache | 243 ms | 1,576 ms | 3.97 ms |
+| Zensical, MkDocs' extensions, clean | 255 ms | 3,343 ms | 9.19 ms |
+| Zensical, MkDocs' extensions, warm cache | 244 ms | 1,464 ms | 3.63 ms |
+| Statiq.Web 1.0.0-beta.60 | 2,815 ms | 4,067 ms | 3.73 ms |
 
 Each time is the average of 10 builds after 2 warm-up builds.
-The spread is the standard deviation, a measure of how much the 10 builds varied.
+The standard deviation, a measure of how much the 10 builds varied, was within 6% of the average for every row except Statiq, whose builds varied by up to 15%.
 
-NuStreamDocs finished the whole site in about a seventh of a second, including starting .NET.
+Two things stand out.
+MkDocs and NuStreamDocs start in about the same time, so the whole gap between them is per-page work.
+Statiq is the opposite: most of its time is fixed start-up, and its per-page cost is close to Zensical's warm one.
 
-This test has limits too.
+The test has limits.
 The themes are different, so each tool wrote different HTML around the same content.
-Zensical is built to be fast at rebuilding a site after a small change, using its cache, and this test measures only a full build from scratch.
+Zensical turns on about 20 Markdown extensions by default, including Pygments, a Python syntax highlighter.
+That is why its default rows are slow, and why I added rows with only the extensions MkDocs uses.
 Statiq wrote 335 pages rather than 337, and MkDocs and Zensical each added a 404 page.
 
-### NuStreamDocs against Markdig
+## Why the others are slower, and what they get for it
+
+I downloaded the source of each tool and profiled the builds to find where the time goes.
+None of these tools is badly written.
+Each one made a different trade, and the trade shows up in the numbers.
+
+### MkDocs
+
+MkDocs converts Markdown with Python-Markdown, a Python library that has been around since 2004.
+Python-Markdown works in stages.
+It first runs preprocessors over the lines of text, then splits the text into blocks, then builds a tree of elements in memory.
+After that it runs inline patterns over the tree, which are regular expressions that find links, emphasis and code.
+Finally it turns the tree into a string of HTML and runs postprocessors over that string.
+Each stage walks the whole page again and creates new Python objects and strings.
+
+In a separate run, Python-Markdown alone took about 1.5 seconds for the 337 pages, with the same extensions MkDocs uses.
+That is a bit over half of MkDocs' build.
+
+Most of the rest is the navigation.
+MkDocs renders the full site menu into every page, using Jinja2, a Python template engine.
+Every link in that menu is worked out relative to the current page.
+In the profile, the menu template ran about 2 million times and the relative-link function about 121,000 times for one build.
+More pages means a bigger menu on every page, so this part grows faster than the page count.
+
+What MkDocs gets for this is flexibility.
+Python-Markdown's stages are where its extensions plug in, and there are hundreds of them.
+The plugin and theme ecosystem around MkDocs and Material for MkDocs is the largest of any documentation tool.
+A Python developer can change almost anything with a few lines of code.
+For most sites, a build of a few seconds is a fair price for that.
+
+### Zensical
+
+Zensical has a core written in Rust, a fast compiled language, and it still uses Python-Markdown for the Markdown itself.
+For each page, the Rust core calls into Python, which sets up a new Markdown converter with every configured extension and renders the page.
+So the per-page cost is close to MkDocs' Markdown cost, and its default extensions add more on top.
+
+Zensical's strength is the cache.
+With a warm cache it rebuilt the site in about 1.5 seconds, faster than MkDocs from scratch.
+It is designed for the edit-and-preview loop, where you change one page and want to see it straight away.
+It also turns on a rich feature set by default, so a new site looks finished without any setup.
+The project is young, and it plans to move more of the work into Rust, so I expect these numbers to change.
+
+### Statiq
+
+Statiq is a .NET framework for building any kind of static site, not only documentation.
+Its build is a chain of modules, and each one reads and writes documents through a general pipeline.
+It renders Markdown with Markdig, and builds a new Markdig pipeline for each document.
+After rendering, it parses each page's HTML again with AngleSharp, a .NET HTML parser, once to make the excerpt and once to collect headings.
+That is two full HTML parses per page on top of the Markdown.
+
+Most of Statiq's time, though, is its start-up of about 2.8 seconds.
+It loads a large set of modules and sets up the engine before it reads a single page.
+
+What Statiq gets is generality.
+You can build a blog, a documentation site or something else entirely from the same modules, and write new ones in C#.
+This site used Statiq for years, and it did that job well.
+
+### Markdig
+
+Markdig is the engine behind Statiq and many other .NET tools, so the comparison in the next section uses it directly.
+Markdig parses each page into an abstract syntax tree, a tree of objects where every heading, paragraph and link is its own object.
+It then walks the tree and writes HTML through a `TextWriter`, which works in UTF-16 strings.
+Those objects and strings are where its allocations come from.
+
+The tree is also Markdig's greatest strength.
+Extensions can inspect and change it before anything is written.
+Each node knows exactly where it came from in the source, which editors and linters need.
+Markdig follows the CommonMark specification closely and supports a long list of extensions.
+NuStreamDocs gives up some of that.
+It does not keep a full tree, so a tool that needs to edit the structure of a page is easier to write on Markdig.
+
+### What NuStreamDocs gives up
+
+The speed is not free.
+NuStreamDocs supports a fixed set of features, written by me.
+It has no ecosystem of outside plugins yet, and adding a feature means writing a byte scanner rather than a regular expression.
+It is also new, so it has had far fewer users find its edge cases.
+If you need a particular MkDocs plugin, or a theme from the MkDocs world, MkDocs is still the better choice today.
+
+## Rendering only: NuStreamDocs against Markdig
 
 To see how the byte-first approach compares, I rendered the same documents with NuStreamDocs 1.20.1 and with [Markdig](https://github.com/xoofx/markdig) 1.6.0.
 The test set is the 337 Markdown pages of the ReactiveUI website, 4.65 MB in all.

@@ -1,10 +1,7 @@
 ---
-NoTitle: true
-Title: Diversity-friendly workplaces and events
-Description: A story from early in my career, and five practical ways to make a workplace or event somewhere everyone can be themselves.
-Author: Glenn Watson
-Published: 2020-03-30
-Tags: Diversity, Inclusion
+title: Diversity-friendly workplaces and events
+description: A story from early in my career, and five practical ways to make a workplace or event somewhere everyone can be themselves.
+tags: Diversity, Inclusion
 ---
 
 # Diversity-friendly workplaces and events

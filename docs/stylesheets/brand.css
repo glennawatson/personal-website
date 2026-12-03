@@ -1,18 +1,22 @@
-/* glennwatson.net brand layer over the NuStreamDocs Material 3 theme. */
+/* glennwatson.net brand layer over the NuStreamDocs Material 3 theme. Flat, bordered and GitHub-like. */
 
-/* ----- Brand tokens: GitHub-dark blue and orange, matching the GitHub profile. ----- */
+/* ----- Brand tokens: GitHub's Primer colours, matching the GitHub profile README. -----
+   The theme always renders the body as data-md-color-scheme="default" and switches late, so the colours key on
+   data-gw-scheme, which an inline head script sets before the first paint. Dark is the default, including when
+   scripts are off. The body selectors outrank the theme's own [data-md-color-scheme] token rules. */
 :root,
-[data-md-color-scheme="default"] {
+html[data-gw-scheme="default"] body {
+    color-scheme: light;
     --gw-blue: #0969da;
-    --gw-sky: #0598bc;
-    --gw-violet: #8250df;
+    --gw-blue-strong: #0969da;
     --gw-orange: #bc4c00;
     --gw-bg: #f6f8fa;
-    --gw-glass: rgb(255 255 255 / 72%);
-    --gw-glass-strong: rgb(255 255 255 / 88%);
-    --gw-line: rgb(31 35 40 / 12%);
-    --gw-glow: rgb(9 105 218 / 18%);
-    --gw-grid: rgb(31 35 40 / 5%);
+    --gw-panel: #ffffff;
+    --gw-panel-muted: #f6f8fa;
+    --gw-line: #d0d7de;
+    --gw-line-strong: #8c959f;
+    --gw-grid: rgb(31 35 40 / 4%);
+    --gw-wash: rgb(9 105 218 / 7%);
     --md-sys-color-primary: #0969da;
     --md-sys-color-on-primary: #ffffff;
     --md-sys-color-primary-container: #ddf4ff;
@@ -32,17 +36,19 @@
     --md-sys-color-outline-variant: #d0d7de;
 }
 
-[data-md-color-scheme="slate"] {
+html:not([data-gw-scheme="default"]),
+html:not([data-gw-scheme="default"]) body {
+    color-scheme: dark;
     --gw-blue: #58a6ff;
-    --gw-sky: #4cc2ff;
-    --gw-violet: #bc8cff;
+    --gw-blue-strong: #1f6feb;
     --gw-orange: #ffa657;
     --gw-bg: #0d1117;
-    --gw-glass: rgb(22 27 34 / 62%);
-    --gw-glass-strong: rgb(22 27 34 / 82%);
-    --gw-line: rgb(240 246 252 / 10%);
-    --gw-glow: rgb(88 166 255 / 22%);
-    --gw-grid: rgb(240 246 252 / 4%);
+    --gw-panel: #0d1117;
+    --gw-panel-muted: #161b22;
+    --gw-line: #30363d;
+    --gw-line-strong: #6e7681;
+    --gw-grid: rgb(240 246 252 / 3%);
+    --gw-wash: rgb(88 166 255 / 6%);
     --md-sys-color-primary: #58a6ff;
     --md-sys-color-on-primary: #0d1117;
     --md-sys-color-primary-container: #0c2d6b;
@@ -65,13 +71,13 @@
 }
 
 :root {
-    --gw-gradient: linear-gradient(120deg, var(--gw-blue), var(--gw-violet) 55%, var(--gw-orange));
-    --gw-radius: 20px;
-    --md-text-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --gw-radius: 6px;
+    --gw-radius-lg: 12px;
+    --md-text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
     --md-code-font: "Cascadia Code", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-/* ----- Page background: a soft aurora over a faint engineering grid. ----- */
+/* ----- Page background: one faint wash at the top over a quiet grid. No animation. ----- */
 body {
     background: var(--gw-bg);
 }
@@ -83,17 +89,9 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        radial-gradient(48rem 32rem at 12% -8%, color-mix(in srgb, var(--gw-blue) 26%, transparent), transparent 70%),
-        radial-gradient(40rem 30rem at 92% 4%, color-mix(in srgb, var(--gw-violet) 22%, transparent), transparent 70%),
-        radial-gradient(36rem 28rem at 70% 108%, color-mix(in srgb, var(--gw-orange) 14%, transparent), transparent 70%),
+        radial-gradient(60rem 28rem at 50% -12rem, var(--gw-wash), transparent 70%),
         linear-gradient(var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px,
         linear-gradient(90deg, var(--gw-grid) 1px, transparent 1px) 0 0 / 48px 48px;
-    animation: gw-aurora 24s ease-in-out infinite alternate;
-}
-
-@keyframes gw-aurora {
-    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
-    to { background-position: 6rem 3rem, -5rem 4rem, -4rem -3rem, 0 0, 0 0; }
 }
 
 .md-container,
@@ -101,30 +99,32 @@ body::before {
     background: transparent;
 }
 
-/* ----- Glass header and pill tabs. ----- */
+/* ----- Header and tabs: solid, with a single hairline. ----- */
 .md-header {
-    background: var(--gw-glass);
-    backdrop-filter: saturate(160%) blur(16px);
-    -webkit-backdrop-filter: saturate(160%) blur(16px);
+    background: var(--gw-panel-muted);
     box-shadow: none;
     border-bottom: 1px solid var(--gw-line);
 }
 
-.md-header::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 -1px;
-    height: 1px;
-    background: var(--gw-gradient);
-    opacity: 0.55;
-}
-
+/* Header mark: the avatar with a thin accent ring, then "Glenn Watson / Page" like a GitHub breadcrumb. */
 .md-logo img {
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.1rem;
+    height: 2.1rem;
     border-radius: 50%;
     background: #fff;
-    box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 3.5px var(--gw-blue);
+    box-shadow: 0 0 0 2px var(--gw-panel-muted), 0 0 0 3px color-mix(in srgb, var(--gw-blue) 70%, transparent);
+}
+
+.md-header__topic .gw-brand {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.md-header__topic .gw-crumb {
+    margin-left: 0.4rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 400;
 }
 
 /* The site has no search index, so the theme's search trigger would open an empty dialog. */
@@ -134,48 +134,45 @@ body::before {
 
 .md-header__title {
     font-weight: 600;
-    letter-spacing: -0.01em;
 }
 
 .md-tabs {
-    background: var(--gw-glass-strong);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--gw-panel-muted);
     border-bottom: 1px solid var(--gw-line);
 }
 
 .md-tabs__list {
-    padding: 0.45rem 0.5rem;
-    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
+    gap: 0.25rem;
 }
 
 .md-tabs__link {
-    min-height: 2.25rem;
-    padding: 0.4rem 1rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--gw-radius);
+    transition: background 0.15s ease;
 }
 
 .md-tabs__link:hover {
     background: var(--md-sys-color-surface-container-high);
 }
 
+/* The active tab gets GitHub's orange underline instead of a filled pill. */
 .md-tabs__item--active > .md-tabs__link {
     color: var(--md-sys-color-on-surface);
-    border-color: var(--gw-line);
-    background: color-mix(in srgb, var(--gw-blue) 14%, transparent);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 #fd8c73;
 }
 
 /* ----- Typography. ----- */
-.md-typeset h1,
-.md-typeset h2,
-.md-typeset h3 {
-    letter-spacing: -0.02em;
+.md-typeset h1 {
+    font-weight: 600;
 }
 
-.md-typeset h1 {
-    font-weight: 700;
+.md-typeset h2 {
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gw-line);
+    font-weight: 600;
 }
 
 .md-typeset a {
@@ -183,47 +180,108 @@ body::before {
     text-underline-offset: 0.18em;
 }
 
-.md-typeset .gw-gradient-text {
-    background: var(--gw-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-/* ----- Buttons. ----- */
+/* ----- Buttons: GitHub's flat buttons. ----- */
 .md-typeset .md-button {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.7rem 1.25rem;
+    gap: 0.5rem;
+    padding: 0.55rem 1.1rem;
     border: 1px solid var(--gw-line);
-    border-radius: 999px;
-    background: var(--gw-glass);
+    border-radius: var(--gw-radius);
+    background: var(--gw-panel-muted);
     color: var(--md-sys-color-on-surface);
     font-weight: 600;
     text-decoration: none;
-    backdrop-filter: blur(8px);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .md-typeset .md-button:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--gw-blue) 60%, transparent);
-    box-shadow: 0 10px 30px -12px var(--gw-glow);
+    border-color: var(--gw-line-strong);
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
     text-decoration: none;
 }
 
 .md-typeset .md-button--primary {
     border-color: transparent;
-    background: var(--gw-gradient);
+    background: var(--gw-blue-strong);
     color: #fff;
-    box-shadow: 0 10px 30px -10px var(--gw-glow);
 }
 
 .md-typeset .md-button--primary:hover {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--gw-blue-strong) 85%, #fff);
     color: #fff;
-    box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--gw-violet) 60%, transparent);
 }
+
+/* ----- Pill badges, drawn like the badges on the GitHub profile README. ----- */
+.md-typeset .gw-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset .gw-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--gw-line-strong);
+    border-radius: var(--gw-radius);
+    background: var(--gw-panel);
+    color: var(--md-sys-color-on-surface);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.md-typeset a.gw-pill:hover {
+    border-color: var(--gw-blue);
+    text-decoration: none;
+}
+
+.md-typeset .gw-pill b {
+    padding-left: 0.45rem;
+    border-left: 1px solid var(--gw-line);
+    color: var(--gw-blue);
+    font-weight: 600;
+}
+
+.md-typeset .gw-pill i,
+.md-typeset .gw-pill svg {
+    width: 1em;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.md-typeset .gw-pill--quiet {
+    border-color: var(--gw-line);
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 500;
+}
+
+.md-typeset .gw-pill--icon {
+    padding: 0.28rem 0.45rem;
+}
+
+.md-typeset .gw-pill svg {
+    height: 0.85em;
+    border-radius: 2px;
+}
+
+.gw-c-microsoft { color: #4cc2ff; }
+.gw-c-aws { color: #ff9900; }
+.gw-c-linkedin { color: #0a66c2; }
+.gw-c-github { color: var(--md-sys-color-on-surface); }
+.gw-c-nuget { color: #57a2e4; }
+.gw-c-star { color: #e3b341; }
+.gw-c-rx { color: #d63aa5; }
 
 /* ----- Landing page. ----- */
 .gw-landing {
@@ -236,13 +294,13 @@ body::before {
     grid-template-columns: 1fr;
     gap: 2.5rem;
     align-items: center;
-    padding: 3.5rem 0 2.5rem;
+    padding: 3rem 0 2.5rem;
 }
 
 @media screen and (min-width: 60em) {
     .md-typeset .gw-hero {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        padding: 5rem 0 3.5rem;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        padding: 4.5rem 0 3rem;
     }
 }
 
@@ -250,37 +308,37 @@ body::before {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    margin: 0 0 1.25rem;
-    padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+    margin: 0 0 1.1rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.35rem;
     border: 1px solid var(--gw-line);
     border-radius: 999px;
-    background: var(--gw-glass);
+    background: var(--gw-panel);
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.85rem;
-    backdrop-filter: blur(8px);
 }
 
 .md-typeset .gw-eyebrow strong {
-    padding: 0.15rem 0.6rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--gw-blue) 45%, transparent);
     border-radius: 999px;
-    background: var(--gw-gradient);
-    color: #fff;
+    background: color-mix(in srgb, var(--gw-blue) 12%, transparent);
+    color: var(--gw-blue);
     font-weight: 600;
 }
 
 .md-typeset .gw-hero h1 {
-    margin: 0 0 1rem;
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.045em;
+    margin: 0 0 0.9rem;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
 }
 
 .md-typeset .gw-hero .gw-lede {
     max-width: 38rem;
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.25rem;
     color: var(--md-sys-color-on-surface-variant);
-    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
     line-height: 1.6;
 }
 
@@ -288,229 +346,203 @@ body::before {
     color: var(--md-sys-color-on-surface);
 }
 
+.md-typeset .gw-hero .gw-pills {
+    margin-bottom: 1.5rem;
+}
+
 .md-typeset .gw-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 0.6rem;
 }
 
 .md-typeset .gw-portrait {
-    position: relative;
     justify-self: center;
-    width: min(20rem, 72vw);
-    aspect-ratio: 1;
-}
-
-.md-typeset .gw-portrait::before {
-    content: "";
-    position: absolute;
-    inset: -14px;
-    border-radius: 50%;
-    background: conic-gradient(from var(--gw-angle, 0deg), var(--gw-blue), var(--gw-violet), var(--gw-orange), var(--gw-sky), var(--gw-blue));
-    filter: blur(0.5px);
-    animation: gw-spin 10s linear infinite;
-}
-
-.md-typeset .gw-portrait::after {
-    content: "";
-    position: absolute;
-    inset: -60px;
-    z-index: -1;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--gw-glow), transparent 65%);
-}
-
-@property --gw-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-}
-
-@keyframes gw-spin {
-    to { --gw-angle: 360deg; }
+    width: min(18rem, 70vw);
+    text-align: center;
 }
 
 .md-typeset .gw-portrait img {
-    position: relative;
     display: block;
     width: 100%;
-    height: 100%;
-    border: 6px solid var(--md-sys-color-surface);
+    height: auto;
+    aspect-ratio: 1;
+    border: 1px solid var(--gw-line);
     border-radius: 50%;
     background: #fff;
     object-fit: cover;
 }
 
-.md-typeset .gw-badge {
-    position: absolute;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.85rem;
-    border: 1px solid var(--gw-line);
-    border-radius: 999px;
-    background: var(--gw-glass-strong);
-    color: var(--md-sys-color-on-surface);
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-    box-shadow: 0 12px 30px -14px rgb(0 0 0 / 45%);
-    backdrop-filter: blur(10px);
-    animation: gw-float 6s ease-in-out infinite;
+.md-typeset .gw-portrait .gw-pills {
+    justify-content: center;
+    margin-top: 1rem;
 }
 
-.md-typeset .gw-badge--mvp { top: 6%; left: -12%; }
-.md-typeset .gw-badge--cba { bottom: 10%; right: -14%; animation-delay: -3s; }
-
-.md-typeset .gw-badge i {
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--gw-orange);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gw-orange) 25%, transparent);
-}
-
-@keyframes gw-float {
-    50% { transform: translateY(-8px); }
-}
-
-/* ----- Stats strip. ----- */
+/* ----- Stats: plain numbers in bordered boxes. ----- */
 .md-typeset .gw-stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 1rem;
-    margin: 0 0 4rem;
+    gap: 0.75rem;
+    margin: 0 0 3.5rem;
 }
 
 .md-typeset .gw-stat {
-    padding: 1.25rem 1.4rem;
+    padding: 1.1rem 1.25rem;
     border: 1px solid var(--gw-line);
-    border-radius: var(--gw-radius);
-    background: var(--gw-glass);
-    backdrop-filter: blur(10px);
+    border-radius: var(--gw-radius-lg);
+    background: var(--gw-panel);
 }
 
 .md-typeset .gw-stat b {
     display: block;
-    background: var(--gw-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    font-size: 2.1rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    color: var(--md-sys-color-on-surface);
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
 .md-typeset .gw-stat span {
     color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
 }
 
-/* ----- Section headings on the landing page. ----- */
+/* ----- Sections. ----- */
 .md-typeset .gw-section {
-    margin: 0 0 4.5rem;
+    margin: 0 0 4rem;
 }
 
 .md-typeset .gw-kicker {
-    margin: 0 0 0.4rem;
-    color: var(--gw-orange);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    margin: 0 0 0.3rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
 .md-typeset .gw-section > h2 {
     margin: 0 0 0.75rem;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+}
+
+.md-typeset .gw-section > h3.gw-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 600;
 }
 
 .md-typeset .gw-section > p.gw-intro {
     max-width: 44rem;
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.5rem;
     color: var(--md-sys-color-on-surface-variant);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
 }
 
-/* ----- Glass cards with a gradient edge and a cursor spotlight. ----- */
+/* ----- Cards: GitHub's repository cards. ----- */
 .md-typeset .gw-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
-    gap: 1rem;
+    gap: 0.9rem;
+}
+
+/* Project grids hold up to three cards a row, so six projects make two even rows. */
+.md-typeset .gw-cards--three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.md-typeset .gw-pills + .gw-stats {
+    margin-top: 1.25rem;
 }
 
 .md-typeset .gw-card {
     position: relative;
-    display: block;
-    padding: 1.4rem 1.4rem 1.3rem;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem;
     border: 1px solid var(--gw-line);
-    border-radius: var(--gw-radius);
-    background:
-        radial-gradient(22rem circle at var(--mx, 50%) var(--my, -30%), color-mix(in srgb, var(--gw-blue) 12%, transparent), transparent 45%),
-        var(--gw-glass);
+    border-radius: var(--gw-radius-lg);
+    background: var(--gw-panel);
     color: var(--md-sys-color-on-surface);
-    backdrop-filter: blur(10px);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.15s ease;
 }
 
 .md-typeset a.gw-card {
     text-decoration: none;
 }
 
-.md-typeset .gw-card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--gw-blue) 45%, transparent);
-    box-shadow: 0 24px 50px -28px var(--gw-glow);
+.md-typeset a.gw-card:hover {
+    border-color: var(--gw-line-strong);
+}
+
+.md-typeset a.gw-card:hover h3 {
+    color: var(--gw-blue);
+    text-decoration: underline;
 }
 
 .md-typeset .gw-card h3 {
-    margin: 0.9rem 0 0.4rem;
-    font-size: 1.1rem;
-    font-weight: 700;
+    margin: 0.6rem 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 600;
 }
 
 .md-typeset .gw-card p {
     margin: 0;
     color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.55;
+}
+
+.md-typeset .gw-card .gw-pills {
+    margin: auto 0 0;
+    padding-top: 0.9rem;
 }
 
 .md-typeset .gw-card .gw-meta {
     display: block;
-    margin-top: 0.9rem;
-    color: var(--gw-blue);
+    margin-top: auto;
+    padding-top: 0.9rem;
+    color: var(--md-sys-color-on-surface-variant);
     font-size: 0.82rem;
-    font-weight: 600;
 }
 
 .md-typeset .gw-icon {
     display: inline-grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: 12px;
-    background: var(--gw-gradient);
-    color: #fff;
-    font-size: 1.2rem;
-    box-shadow: 0 10px 24px -12px var(--gw-glow);
+    width: 2.3rem;
+    height: 2.3rem;
+    border: 1px solid var(--gw-line);
+    border-radius: var(--gw-radius);
+    background: var(--gw-panel-muted);
+    color: var(--gw-blue);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Each project's own logo, taken from its NuGet package icon or its repository. */
+.md-typeset img.gw-project-logo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.md-typeset .gw-icon i {
+    font-size: 1.15rem;
 }
 
 .md-typeset .gw-card--feature {
     grid-column: 1 / -1;
-    padding: 2rem;
-    border-color: color-mix(in srgb, var(--gw-orange) 40%, transparent);
-    background:
-        radial-gradient(40rem circle at 100% 0%, color-mix(in srgb, var(--gw-orange) 14%, transparent), transparent 55%),
-        radial-gradient(30rem circle at 0% 100%, color-mix(in srgb, var(--gw-blue) 14%, transparent), transparent 55%),
-        var(--gw-glass);
+    padding: 1.75rem;
+    border-left: 3px solid var(--gw-orange);
 }
 
 .md-typeset .gw-card--feature h3 {
-    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
 .md-typeset .gw-card--feature p {
@@ -522,7 +554,7 @@ body::before {
 .md-typeset .gw-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.4rem;
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
@@ -530,15 +562,15 @@ body::before {
 
 .md-typeset .gw-chips li {
     margin: 0;
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--gw-line);
+    padding: 0.15rem 0.65rem;
     border-radius: 999px;
-    background: var(--md-sys-color-surface-container-high);
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.8rem;
+    background: color-mix(in srgb, var(--gw-blue) 12%, transparent);
+    color: var(--gw-blue);
+    font-size: 0.78rem;
+    font-weight: 500;
 }
 
-/* ----- Career timeline. ----- */
+/* ----- Career timeline: a plain line with dots, and an optional company logo. ----- */
 .md-typeset .gw-timeline {
     position: relative;
     margin: 0;
@@ -551,39 +583,62 @@ body::before {
     position: absolute;
     top: 0.5rem;
     bottom: 0.5rem;
-    left: 0.4rem;
+    left: 0.45rem;
     width: 2px;
-    background: linear-gradient(var(--gw-orange), var(--gw-violet), var(--gw-blue));
-    border-radius: 2px;
+    background: var(--gw-line);
 }
 
 .md-typeset .gw-timeline > li {
     position: relative;
-    margin: 0 0 1rem;
-    padding: 1.1rem 1.3rem;
+    margin: 0 0 0.9rem;
+    padding: 1rem 1.2rem;
     border: 1px solid var(--gw-line);
-    border-radius: 16px;
-    background: var(--gw-glass);
-    backdrop-filter: blur(8px);
+    border-radius: var(--gw-radius-lg);
+    background: var(--gw-panel);
 }
 
 .md-typeset .gw-timeline > li::before {
     content: "";
     position: absolute;
-    top: 1.4rem;
-    left: -1.72rem;
-    width: 0.85rem;
-    height: 0.85rem;
-    border: 3px solid var(--md-sys-color-surface);
+    top: 1.35rem;
+    left: -1.68rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--gw-bg);
     border-radius: 50%;
-    background: var(--gw-blue);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gw-blue) 30%, transparent);
+    background: var(--gw-line-strong);
 }
 
 .md-typeset .gw-timeline > li.gw-now::before {
     background: var(--gw-orange);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gw-orange) 35%, transparent), 0 0 18px var(--gw-orange);
 }
+
+.md-typeset .gw-timeline .gw-role {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+}
+
+.md-typeset .gw-timeline .gw-logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--gw-line);
+    border-radius: var(--gw-radius);
+    background: var(--gw-panel-muted);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.md-typeset .gw-timeline .gw-logo--text {
+    font-size: 0.8rem;
+}
+
+.md-typeset .gw-timeline .gw-logo.gw-c-microsoft { color: #4cc2ff; }
+.md-typeset .gw-timeline .gw-logo.gw-c-aws { color: #ff9900; }
 
 .md-typeset .gw-timeline h3 {
     margin: 0;
@@ -592,7 +647,7 @@ body::before {
 
 .md-typeset .gw-timeline .gw-when {
     display: block;
-    margin: 0.15rem 0 0.5rem;
+    margin: 0.1rem 0 0.45rem;
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.85rem;
     font-weight: 600;
@@ -607,28 +662,25 @@ body::before {
 
 /* ----- Closing call to action. ----- */
 .md-typeset .gw-cta {
-    position: relative;
     margin: 0 0 3rem;
-    padding: clamp(2rem, 5vw, 3.5rem);
-    overflow: hidden;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
     border: 1px solid var(--gw-line);
-    border-radius: 28px;
-    background:
-        radial-gradient(40rem circle at 0% 0%, color-mix(in srgb, var(--gw-blue) 24%, transparent), transparent 60%),
-        radial-gradient(40rem circle at 100% 100%, color-mix(in srgb, var(--gw-orange) 20%, transparent), transparent 60%),
-        var(--gw-glass-strong);
+    border-radius: var(--gw-radius-lg);
+    background: var(--gw-panel-muted);
     text-align: center;
 }
 
 .md-typeset .gw-cta h2 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-    font-weight: 800;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    border: 0;
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    font-weight: 600;
 }
 
 .md-typeset .gw-cta p {
     max-width: 38rem;
-    margin: 0 auto 1.5rem;
+    margin: 0 auto 1.4rem;
     color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -643,11 +695,11 @@ body::before {
 
 .md-typeset .gw-update {
     margin: 0 0 1.75rem;
-    padding: 1rem 1.2rem;
-    border: 1px solid color-mix(in srgb, var(--gw-orange) 45%, transparent);
-    border-left: 4px solid var(--gw-orange);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--gw-orange) 8%, transparent);
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--gw-line);
+    border-left: 3px solid var(--gw-orange);
+    border-radius: var(--gw-radius);
+    background: var(--gw-panel-muted);
 }
 
 .md-typeset .gw-update p {
@@ -656,17 +708,16 @@ body::before {
 
 .md-typeset pre,
 .md-typeset .highlight {
-    border-radius: 14px;
+    border-radius: var(--gw-radius);
 }
 
 .md-typeset img {
-    border-radius: 12px;
+    border-radius: var(--gw-radius);
 }
 
 /* ----- Footer. ----- */
 .md-footer {
-    background: var(--gw-glass);
-    backdrop-filter: blur(12px);
+    background: var(--gw-panel-muted);
     border-top: 1px solid var(--gw-line);
 }
 
@@ -693,36 +744,57 @@ body::before {
     color: var(--gw-blue);
 }
 
-/* ----- Scroll reveal where the browser supports scroll-driven animation. ----- */
-@supports (animation-timeline: view()) {
-    .md-typeset .gw-reveal {
-        animation: gw-reveal linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 35%;
-    }
-}
-
-@keyframes gw-reveal {
-    from { opacity: 0; transform: translateY(24px) scale(0.98); }
-    to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    body::before,
-    .md-typeset .gw-portrait::before,
-    .md-typeset .gw-badge,
-    .md-typeset .gw-reveal {
-        animation: none;
-    }
-
     .md-typeset .md-button,
-    .md-typeset .gw-card {
+    .md-typeset .gw-card,
+    .md-tabs__link {
         transition: none;
     }
 }
 
+/* Phones: smaller headings that wrap long words, and two stats per row. */
 @media screen and (max-width: 44.9375em) {
-    .md-typeset .gw-eyebrow { border-radius: 16px; }
-    .md-typeset .gw-badge--mvp { left: -4%; }
-    .md-typeset .gw-badge--cba { right: -4%; }
+    .md-typeset .gw-eyebrow { border-radius: var(--gw-radius-lg); }
+
+    .md-typeset h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .md-typeset h2 {
+        font-size: 1.45rem;
+    }
+
+    .md-typeset .gw-hero {
+        gap: 1.5rem;
+        padding-top: 1.5rem;
+    }
+
+    .md-typeset .gw-hero h1 {
+        font-size: 2.4rem;
+    }
+
+    /* On a phone the portrait comes first, smaller, so visitors see who this is before the text. */
+    .md-typeset .gw-portrait {
+        order: -1;
+        width: 11rem;
+    }
+
+    .md-typeset .gw-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .md-typeset .gw-stat {
+        padding: 0.9rem 1rem;
+    }
+
+    .md-typeset .gw-stat b {
+        font-size: 1.5rem;
+    }
+
+    .md-typeset .gw-stat span {
+        font-size: 0.8rem;
+    }
 }
