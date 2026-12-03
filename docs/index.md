@@ -29,7 +29,7 @@ hide:
 <ul class="gw-pills">
 <li><span class="gw-pill gw-pill--quiet"><i class="fa-solid fa-location-dot"></i>Melbourne, Australia</span></li>
 <li><span class="gw-pill gw-pill--quiet gw-pill--icon" title="Pride"><svg viewBox="0 0 18 12" role="img" aria-label="Pride flag"><rect width="18" height="2" y="0" fill="#e40303"/><rect width="18" height="2" y="2" fill="#ff8c00"/><rect width="18" height="2" y="4" fill="#ffed00"/><rect width="18" height="2" y="6" fill="#008026"/><rect width="18" height="2" y="8" fill="#004dff"/><rect width="18" height="2" y="10" fill="#750787"/></svg></span></li>
-<li><span class="gw-pill gw-pill--quiet gw-pill--icon" title="Neurodiversity"><svg viewBox="0 0 24 12" role="img" aria-label="Neurodiversity infinity symbol"><defs><linearGradient id="gw-nd" x1="0" x2="1"><stop offset="0" stop-color="#e40303"/><stop offset="0.25" stop-color="#ffed00"/><stop offset="0.5" stop-color="#008026"/><stop offset="0.75" stop-color="#004dff"/><stop offset="1" stop-color="#750787"/></linearGradient></defs><path d="M6 2.2C3.8 2.2 2.2 3.9 2.2 6s1.6 3.8 3.8 3.8c3.6 0 8.4-7.6 12-7.6 2.2 0 3.8 1.7 3.8 3.8s-1.6 3.8-3.8 3.8C14.4 9.8 9.6 2.2 6 2.2Z" fill="none" stroke="url(#gw-nd)" stroke-width="2.2"/></svg></span></li>
+<li><span class="gw-pill gw-pill--quiet gw-pill--icon" title="Neurodiversity"><svg viewBox="0 0 24 12" role="img" aria-label="Neurodiversity infinity symbol"><path d="M6 2.2C3.8 2.2 2.2 3.9 2.2 6s1.6 3.8 3.8 3.8c3.6 0 8.4-7.6 12-7.6 2.2 0 3.8 1.7 3.8 3.8s-1.6 3.8-3.8 3.8C14.4 9.8 9.6 2.2 6 2.2Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span></li>
 </ul>
 </div>
 </section>
