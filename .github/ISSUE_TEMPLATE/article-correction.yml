@@ -1,0 +1,31 @@
+name: Article correction
+description: Something in an article is wrong, out of date, or its code does not work.
+labels: ["article"]
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Article
+      description: The article's address or title.
+      placeholder: https://www.glennwatson.net/posts/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the part of the article that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What it should say
+      description: The correction, with a link to a source if you have one.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: For code that does not work, the .NET version and operating system you used.
