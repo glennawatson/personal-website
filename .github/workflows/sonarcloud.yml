@@ -1,0 +1,62 @@
+name: SonarCloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonarcloud-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sonarcloud:
+    name: Build and analyze
+    # GitHub does not pass repository secrets to fork pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_WORKLOAD_UPDATE_NOTIFY_DISABLE: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+
+      # The site has no tests, so there is no coverage to collect.
+      - name: SonarCloud begin
+        uses: glennawatson/actions-common/.github/actions/sonarcloud@804f9721db60cf942baca54589e93202bcf2ab1c # main
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          mode: begin
+          project-key: glennawatson_personal-website
+          organization: glennawatson
+          working-directory: .
+          exclusions: 'site/**,docs/images/**'
+
+      # Building the site compiles the C# builder, which is what the scanner analyzes.
+      - name: Build the site
+        run: dotnet run --file build/BuildSite.cs -c Release -- build
+
+      - name: SonarCloud end
+        uses: glennawatson/actions-common/.github/actions/sonarcloud@804f9721db60cf942baca54589e93202bcf2ab1c # main
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          mode: end
+          project-key: glennawatson_personal-website
+          working-directory: .
