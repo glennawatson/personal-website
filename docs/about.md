@@ -27,14 +27,14 @@ hide:
 
 //// timeline
 /// entry | Commonwealth Bank · Staff Software Engineer
-    logo: CBA
+    logo: []{ .gw-employer-mark .gw-mark-commbank aria-hidden=true }
     when: February 2026 to present · Melbourne
     attributes: .gw-now
 I guide technical design across teams, with work spanning AWS services, APIs and agentic AI. I helped redesign an investigations service, automated deployments with GitHub Actions and coordinated risk and security reviews to prepare it for production.
 ///
 
 /// entry | ReadiNow · Senior Software Engineer
-    logo: RN
+    logo: []{ .gw-employer-mark .gw-mark-readinow aria-hidden=true }
     when: 2025 · Melbourne
 Backend modernisation for an enterprise no-code AI platform for governance, risk and compliance.
 
@@ -44,19 +44,19 @@ Backend modernisation for an enterprise no-code AI platform for governance, risk
 ///
 
 /// entry | PointsBet · Senior Software Engineer
-    logo: PB
+    logo: []{ .gw-employer-mark .gw-mark-pointsbet aria-hidden=true }
     when: 2024 to 2025 · Melbourne
 Brought .NET analyzers into a microservices platform and mentored junior developers.
 ///
 
 /// entry | Big Ant Studios · Senior Cloud Engineer
-    logo: :material-gamepad-variant:
+    logo: []{ .gw-employer-mark .gw-mark-big-ant-studios aria-hidden=true }
     when: 2024 · Melbourne
 Rewrote core platform infrastructure with Redis caching and better Amazon RDS indexing. Moved Lambda functions to minimal APIs with source generation, cutting start times from 10 to 15 seconds down to about 200 ms, and moved to ARM to save cost.
 ///
 
 /// entry | Marketron · Senior Software Engineer
-    logo: MK
+    logo: []{ .gw-employer-mark .gw-mark-marketron aria-hidden=true }
     when: 2023 to 2024
 Modernised a Blazor marketing product, cut query times by 40% with analyzers, and led an AI-assisted conversion of a VB.NET business layer to C#. I open-sourced a Roslyn and OpenAI tool that writes API documentation comments.
 ///
@@ -68,7 +68,7 @@ Modernised a Blazor marketing product, cut query times by 40% with analyzers, an
 ///
 
 /// entry | Amazon Web Services · Software Engineer II
-    logo: :material-aws:{ .gw-c-aws }
+    logo: []{ .gw-employer-mark .gw-mark-aws aria-hidden=true }
     when: 2018 to 2019 · Seattle
 Built a content submission tool for game artists on S3, DynamoDB, Lambda and SQS. Created a tool that generates CloudFormation templates from .NET attributes, which the AWS C# team adopted. Worked on Prime Video content classification.
 ///
@@ -80,7 +80,7 @@ Robotics and automation. An airport boarding gate app with 80 ms queries, a bag 
 ///
 
 /// entry | Microsoft · Software Engineer II
-    logo: :material-microsoft:{ .gw-c-microsoft }
+    logo: []{ .gw-employer-mark .gw-mark-microsoft aria-hidden=true }
     when: 2013 to 2015 · Seattle
 Built WPF 3D design tools for Halo 5 to replace an MFC C++ app, wrote the C++/CLI bridge to the engine, and introduced the team to ReactiveUI.
 ///
@@ -89,6 +89,13 @@ Built WPF 3D design tools for Halo 5 to replace an MFC C++ app, wrote the C++/CL
     logo: :material-history:
     when: 2006 to 2014
 Monash University (simulator programmer and teaching associate), Sensor Dynamics (licence plate recognition), MedInfoX (HL7 health integration), Infinite Interactive (tools and engine) and Krome Studios (engine and world-editing tools used by more than 300 people).
+
+<div class="gw-earlier-logos" aria-hidden="true">
+<span class="nd-timeline__logo" title="Monash University"><span class="gw-employer-mark gw-mark-monash-university"></span></span>
+<span class="nd-timeline__logo" title="Sensor Dynamics"><span class="gw-employer-mark gw-mark-sensor-dynamics"></span></span>
+<span class="nd-timeline__logo" title="Infinite Interactive"><span class="gw-employer-mark gw-mark-infinite-interactive"></span></span>
+<span class="nd-timeline__logo" title="Krome Studios"><span class="gw-employer-mark gw-mark-krome-studios"></span></span>
+</div>
 ///
 ////
 

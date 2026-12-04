@@ -51,7 +51,7 @@ hide:
 
 //// cards
 /// card | Commonwealth Bank
-    icon: AI
+    icon: []{ .gw-employer-mark .gw-mark-commbank aria-hidden=true }
     attributes: .gw-card--feature
     pills:
       - Agentic AI
