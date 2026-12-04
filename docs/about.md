@@ -1,14 +1,14 @@
 ---
 title: About
 reading_time: false
-description: The career of Glenn Watson, from game engine tools to Microsoft, Amazon Web Services and agentic AI for financial crime at Commonwealth Bank.
+description: The career of Glenn Watson, from game engine tools to Microsoft, Amazon Web Services and financial crime engineering at Commonwealth Bank.
 hide:
   - navigation
 ---
 
 # About Glenn
 
-<p class="gw-lede">I am a software engineer from Melbourne, Australia. I have shipped software for twenty years: game engines, airport systems, Halo 5 tools at Microsoft, services at Amazon Web Services, and the open-source libraries that millions of .NET developers use. Today I work on agentic AI for financial crime at Commonwealth Bank.</p>
+<p class="gw-lede">I am a software engineer from Melbourne, Australia. I have shipped software for twenty years: game engines, airport systems, Halo 5 tools at Microsoft, services at Amazon Web Services, and the open-source libraries that millions of .NET developers use. Today I am a Staff Software Engineer at Commonwealth Bank, working on systems that support financial crime investigations.</p>
 
 /// pills
 - [:material-microsoft:{ .gw-c-microsoft } Microsoft MVP **since 2019**](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
@@ -26,11 +26,11 @@ hide:
 ## Career
 
 //// timeline
-/// entry | Commonwealth Bank
+/// entry | Commonwealth Bank · Staff Software Engineer
     logo: CBA
-    when: Now · Melbourne
+    when: February 2026 to present · Melbourne
     attributes: .gw-now
-I work in the financial crime space, delivering agentic AI improvements at bank scale.
+I guide technical design across teams, with work spanning AWS services, APIs and agentic AI. I helped redesign an investigations service, automated deployments with GitHub Actions and coordinated risk and security reviews to prepare it for production.
 ///
 
 /// entry | ReadiNow · Senior Software Engineer
@@ -114,6 +114,7 @@ Monash University (simulator programmer and teaching associate), Sensor Dynamics
 - ReactiveUI and Rx
 - Azure
 - AWS
+- API design
 - CI/CD
 - Code signing
 - Mentoring

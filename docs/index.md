@@ -1,7 +1,7 @@
 ---
 title: Home
 reading_time: false
-description: Glenn Watson is a Microsoft MVP, ex-Microsoft and ex-AWS engineer, and the lead maintainer of ReactiveUI. He brings agentic AI to financial crime engineering at Commonwealth Bank.
+description: Glenn Watson is a Staff Software Engineer at Commonwealth Bank, a Microsoft MVP, and the lead maintainer of ReactiveUI.
 hide:
   - navigation
   - toc
@@ -10,9 +10,9 @@ hide:
 <div class="gw-landing">
 <section class="gw-hero">
 <div>
-<p class="gw-eyebrow"><strong>Now</strong><span>Agentic AI for financial crime at Commonwealth Bank</span></p>
+<p class="gw-eyebrow"><strong>Now</strong><span>Staff Software Engineer at Commonwealth Bank</span></p>
 <h1>Glenn Watson</h1>
-<p class="gw-lede">I build the software other developers build on. I am a <strong>Microsoft MVP</strong>, an <strong>ex-Microsoft and ex-AWS</strong> engineer, and the lead maintainer of <strong>ReactiveUI</strong>. Packages I maintain have been downloaded more than <strong><span data-stat="nuget-total-words">570 million</span> times</strong>. Today I bring agentic AI to the fight against financial crime at <strong>Commonwealth Bank</strong>.</p>
+<p class="gw-lede">I build the software other developers build on. I am a <strong>Microsoft MVP</strong>, an <strong>ex-Microsoft and ex-AWS</strong> engineer, and the lead maintainer of <strong>ReactiveUI</strong>. Packages I maintain have been downloaded more than <strong><span data-stat="nuget-total-words">570 million</span> times</strong>.</p>
 
 /// pills
 - [:material-microsoft:{ .gw-c-microsoft } Microsoft MVP **since 2019**](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
@@ -47,18 +47,17 @@ hide:
 
 <section class="gw-section">
 <p class="gw-kicker">Right now</p>
-<h2>Agentic AI at bank scale</h2>
+<h2>Engineering for financial crime investigations</h2>
 
 //// cards
-/// card | Financial crime engineering at Commonwealth Bank
+/// card | Commonwealth Bank
     icon: AI
     attributes: .gw-card--feature
     pills:
       - Agentic AI
-      - Financial crime
-      - Enterprise scale
-      - .NET
-I work in Commonwealth Bank's financial crime space, delivering agentic AI improvements that run at bank scale. It brings together everything I have done before: fast and reliable .NET, tooling that keeps large codebases healthy, and careful engineering for systems where mistakes are expensive.
+      - AWS
+      - API design
+My work spans cloud services and agentic AI for financial crime investigations. I help teams design reliable APIs, automate deployments and get services ready for production.
 ///
 ////
 
