@@ -280,9 +280,9 @@ Sign data with SignedCms, add a trusted timestamp and verify both in .NET.
 </section>
 <section class="gw-cta">
 
-## Let's build something that lasts
+## Keep in touch
 
-I am always happy to talk about agentic AI, .NET performance, developer tooling and open source.
+I enjoy hearing what other developers are building and swapping notes on what we're learning.
 
 /// buttons
 - [:material-linkedin: Connect on LinkedIn](https://www.linkedin.com/in/glennawatson/)
