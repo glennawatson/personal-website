@@ -313,13 +313,30 @@ body {
     border-radius: 2px;
 }
 
+.gw-identity-icon {
+    height: 0.85em;
+}
+
+.gw-identity-pride {
+    width: 1.275em;
+    border-radius: 2px;
+    background: url("/images/pride.svg") center / contain no-repeat;
+}
+
+.gw-identity-neurodiversity {
+    width: 1.7em;
+    background-color: currentColor;
+    mask: url("/images/neurodiversity.svg") center / contain no-repeat;
+}
+
 .gw-c-microsoft { color: #4cc2ff; }
 .gw-c-aws { color: #ff9900; }
 .gw-c-linkedin { color: #0a66c2; }
 .gw-c-github { color: var(--md-sys-color-on-surface); }
 .gw-c-nuget { color: #57a2e4; }
 .gw-c-star { color: #e3b341; }
-.gw-c-rx { color: #d63aa5; }
+.gw-c-rx,
+.md-typeset .gw-group--reactiveui > svg { color: #d63aa5; }
 
 /* ----- Landing page. ----- */
 .gw-landing {
@@ -400,6 +417,10 @@ body {
     text-align: center;
 }
 
+.md-typeset .gw-portrait > p {
+    margin: 0;
+}
+
 .md-typeset .gw-portrait img {
     display: block;
     width: 100%;
@@ -472,6 +493,13 @@ body {
     margin: 2rem 0 0.9rem;
     font-size: 1.05rem;
     font-weight: 600;
+}
+
+.md-typeset .gw-group > svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
 }
 
 .md-typeset .gw-section > p.gw-intro {
@@ -707,10 +735,12 @@ body {
 .gw-mark-krome-studios { --gw-employer-image: url("/images/employers/krome-studios.webp"); }
 
 .md-typeset .nd-timeline .gw-earlier-logos {
-    display: flex;
-    flex-wrap: wrap;
     gap: 0.45rem;
-    margin-top: 0.65rem;
+    margin: 0.65rem 0 0;
+}
+
+.md-typeset .nd-timeline .gw-earlier-logos .nd-timeline__logo {
+    padding: 0;
 }
 
 .md-typeset .nd-timeline h3 {
