@@ -1,7 +1,7 @@
 ---
 title: Home
 reading_time: false
-description: Glenn Watson is a Microsoft MVP, ex-Microsoft and ex-AWS engineer, and the lead maintainer of ReactiveUI. He brings agentic AI to financial crime engineering at Commonwealth Bank.
+description: Glenn Watson is a Staff Software Engineer at Commonwealth Bank, a Microsoft MVP, and the lead maintainer of ReactiveUI.
 hide:
   - navigation
   - toc
@@ -10,9 +10,14 @@ hide:
 <div class="gw-landing">
 <section class="gw-hero">
 <div>
-<p class="gw-eyebrow"><strong>Now</strong><span>Agentic AI for financial crime at Commonwealth Bank</span></p>
-<h1>Glenn Watson</h1>
-<p class="gw-lede">I build the software other developers build on. I am a <strong>Microsoft MVP</strong>, an <strong>ex-Microsoft and ex-AWS</strong> engineer, and the lead maintainer of <strong>ReactiveUI</strong>. Packages I maintain have been downloaded more than <strong><span data-stat="nuget-total-words">570 million</span> times</strong>. Today I bring agentic AI to the fight against financial crime at <strong>Commonwealth Bank</strong>.</p>
+
+**Now** Staff Software Engineer at Commonwealth Bank
+{: .gw-eyebrow }
+
+# Glenn Watson
+
+I build the software other developers build on. I am a **Microsoft MVP**, an **ex-Microsoft and ex-AWS** engineer, and the lead maintainer of **ReactiveUI**. Packages I maintain have been downloaded more than **<span data-stat="nuget-total-words">570 million</span> times**.
+{: .gw-lede }
 
 /// pills
 - [:material-microsoft:{ .gw-c-microsoft } Microsoft MVP **since 2019**](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
@@ -29,12 +34,15 @@ hide:
 
 </div>
 <div class="gw-portrait">
-<img src="/images/glenn-watson.webp" srcset="/images/glenn-watson-320.webp 320w, /images/glenn-watson.webp 460w" sizes="(min-width: 60em) 18rem, 70vw" alt="Cartoon portrait of Glenn Watson" width="460" height="460" fetchpriority="high">
-<ul class="nd-pills">
-<li><span class="nd-pill gw-pill--quiet"><i class="nd-glyph">:material-map-marker:</i>Melbourne, Australia</span></li>
-<li><span class="nd-pill gw-pill--quiet gw-pill--icon" title="Pride"><svg viewBox="0 0 18 12" role="img" aria-label="Pride flag"><rect width="18" height="2" y="0" fill="#e40303"/><rect width="18" height="2" y="2" fill="#ff8c00"/><rect width="18" height="2" y="4" fill="#ffed00"/><rect width="18" height="2" y="6" fill="#008026"/><rect width="18" height="2" y="8" fill="#004dff"/><rect width="18" height="2" y="10" fill="#750787"/></svg></span></li>
-<li><span class="nd-pill gw-pill--quiet gw-pill--icon" title="Neurodiversity"><svg viewBox="0 0 24 12" role="img" aria-label="Neurodiversity infinity symbol"><path d="M6 2.2C3.8 2.2 2.2 3.9 2.2 6s1.6 3.8 3.8 3.8c3.6 0 8.4-7.6 12-7.6 2.2 0 3.8 1.7 3.8 3.8s-1.6 3.8-3.8 3.8C14.4 9.8 9.6 2.2 6 2.2Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span></li>
-</ul>
+
+![Cartoon portrait of Glenn Watson](/images/glenn-watson.webp){ width="460" height="460" srcset="/images/glenn-watson-320.webp 320w, /images/glenn-watson.webp 460w" sizes="(min-width: 60em) 18rem, 70vw" fetchpriority="high" }
+
+/// pills
+- :material-map-marker: Melbourne, Australia { .gw-pill--quiet }
+- []{ .gw-identity-icon .gw-identity-pride } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Pride flag" title="Pride" }
+- []{ .gw-identity-icon .gw-identity-neurodiversity } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Neurodiversity infinity symbol" title="Neurodiversity" }
+///
+
 </div>
 </section>
 
@@ -46,27 +54,34 @@ hide:
 ///
 
 <section class="gw-section">
-<p class="gw-kicker">Right now</p>
-<h2>Agentic AI at bank scale</h2>
+
+Right now
+{: .gw-kicker }
+
+## Engineering for financial crime investigations
 
 //// cards
-/// card | Financial crime engineering at Commonwealth Bank
-    icon: AI
+/// card | Commonwealth Bank
+    icon: []{ .gw-employer-mark .gw-mark-commbank aria-hidden=true }
     attributes: .gw-card--feature
     pills:
       - Agentic AI
-      - Financial crime
-      - Enterprise scale
-      - .NET
-I work in Commonwealth Bank's financial crime space, delivering agentic AI improvements that run at bank scale. It brings together everything I have done before: fast and reliable .NET, tooling that keeps large codebases healthy, and careful engineering for systems where mistakes are expensive.
+      - AWS
+      - API design
+My work spans cloud services and agentic AI for financial crime investigations. I help teams design reliable APIs, automate deployments and get services ready for production.
 ///
 ////
 
 </section>
 <section class="gw-section">
-<p class="gw-kicker">What I do</p>
-<h2>Engineering that holds up under load</h2>
-<p class="gw-intro">I have spent two decades making software faster, safer and easier to change, including years at Microsoft and Amazon Web Services. These are the areas where I add the most value.</p>
+
+What I do
+{: .gw-kicker }
+
+## Engineering that holds up under load
+
+I have spent two decades making software faster, safer and easier to change, including years at Microsoft and Amazon Web Services. These are the areas where I add the most value.
+{: .gw-intro }
 
 //// cards
 /// card | Agentic engineering
@@ -92,10 +107,16 @@ I lead the ReactiveUI family of libraries, run its releases and build system, an
 
 </section>
 <section class="gw-section">
-<p class="gw-kicker">Open source</p>
-<h2>Libraries developers rely on</h2>
-<p class="gw-intro">Free, fast and used in production around the world. Download and star counts are from NuGet and GitHub. <a href="/open-source/">See everything I maintain</a>.</p>
-<h3 class="gw-group"><i class="nd-glyph gw-c-rx">:material-lightning-bolt:</i>ReactiveUI</h3>
+
+Open source
+{: .gw-kicker }
+
+## Libraries developers rely on
+
+Free, fast and used in production around the world. Download and star counts are from NuGet and GitHub. [See everything I maintain](/open-source/).
+{: .gw-intro }
+
+### :material-lightning-bolt: ReactiveUI {: .gw-group .gw-group--reactiveui }
 
 //// cards | 3
 /// card | Refit
@@ -160,7 +181,7 @@ Generates reactive properties, commands and views at compile time.
 
 ////
 
-<h3 class="gw-group"><i class="nd-glyph">:material-account:</i>My own projects</h3>
+### :material-account: My own projects {: .gw-group }
 
 //// cards | 3
 /// card | RoslynCommonAnalyzers
@@ -226,9 +247,14 @@ Agent skills for C# and .NET: performance, async, TUnit, Roslyn analysis and ver
 
 </section>
 <section class="gw-section">
-<p class="gw-kicker">Writing</p>
-<h2>Articles</h2>
-<p class="gw-intro">Notes from the work. <a href="/posts/">Browse all articles</a>.</p>
+
+Writing
+{: .gw-kicker }
+
+## Articles
+
+Notes from the work. [Browse all articles](/posts/).
+{: .gw-intro }
 
 //// cards
 /// card | Lessons from streaming bytes
@@ -253,8 +279,10 @@ Sign data with SignedCms, add a trusted timestamp and verify both in .NET.
 
 </section>
 <section class="gw-cta">
-<h2>Let's build something that lasts</h2>
-<p>I am always happy to talk about agentic AI, .NET performance, developer tooling and open source.</p>
+
+## Let's build something that lasts
+
+I am always happy to talk about agentic AI, .NET performance, developer tooling and open source.
 
 /// buttons
 - [:material-linkedin: Connect on LinkedIn](https://www.linkedin.com/in/glennawatson/)

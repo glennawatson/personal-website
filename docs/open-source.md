@@ -8,7 +8,8 @@ hide:
 
 # Open source
 
-<p class="gw-lede">Packages I maintain have been downloaded more than <span data-stat="nuget-total-words">570 million</span> times on NuGet. I lead the ReactiveUI family and build tools that make .NET code faster, safer and easier to ship. If my work helps you or your team, please consider <a href="https://github.com/sponsors/glennawatson">sponsoring me on GitHub</a>.</p>
+Packages I maintain have been downloaded more than <span data-stat="nuget-total-words">570 million</span> times on NuGet. I lead the ReactiveUI family and build tools that make .NET code faster, safer and easier to ship. If my work helps you or your team, please consider [sponsoring me on GitHub](https://github.com/sponsors/glennawatson).
+{: .gw-lede }
 
 /// pills
 - [:material-cube:{ .gw-c-nuget } My NuGet packages **166**{ data-stat="nuget-packages:glennawatson" }](https://www.nuget.org/profiles/glennawatson)

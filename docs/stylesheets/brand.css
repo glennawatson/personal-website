@@ -313,13 +313,30 @@ body {
     border-radius: 2px;
 }
 
+.gw-identity-icon {
+    height: 0.85em;
+}
+
+.gw-identity-pride {
+    width: 1.275em;
+    border-radius: 2px;
+    background: url("/images/pride.svg") center / contain no-repeat;
+}
+
+.gw-identity-neurodiversity {
+    width: 1.7em;
+    background-color: currentColor;
+    mask: url("/images/neurodiversity.svg") center / contain no-repeat;
+}
+
 .gw-c-microsoft { color: #4cc2ff; }
 .gw-c-aws { color: #ff9900; }
 .gw-c-linkedin { color: #0a66c2; }
 .gw-c-github { color: var(--md-sys-color-on-surface); }
 .gw-c-nuget { color: #57a2e4; }
 .gw-c-star { color: #e3b341; }
-.gw-c-rx { color: #d63aa5; }
+.gw-c-rx,
+.md-typeset .gw-group--reactiveui > svg { color: #d63aa5; }
 
 /* ----- Landing page. ----- */
 .gw-landing {
@@ -400,6 +417,10 @@ body {
     text-align: center;
 }
 
+.md-typeset .gw-portrait > p {
+    margin: 0;
+}
+
 .md-typeset .gw-portrait img {
     display: block;
     width: 100%;
@@ -472,6 +493,13 @@ body {
     margin: 2rem 0 0.9rem;
     font-size: 1.05rem;
     font-weight: 600;
+}
+
+.md-typeset .gw-group > svg {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
 }
 
 .md-typeset .gw-section > p.gw-intro {
@@ -678,8 +706,42 @@ body {
     font-size: 0.8rem;
 }
 
-.md-typeset .nd-timeline .nd-timeline__logo:has(.gw-c-microsoft) { color: #4cc2ff; }
-.md-typeset .nd-timeline .nd-timeline__logo:has(.gw-c-aws) { color: #ff9900; }
+.md-typeset .nd-timeline .nd-timeline__logo:has(> .gw-employer-mark),
+.md-typeset .nd-card__icon:has(> .gw-employer-mark) {
+    background: #fff;
+}
+
+/* The badge is decorative. The employer name remains in the page text. */
+.md-typeset .gw-employer-mark {
+    display: block;
+    width: 1.9rem;
+    height: 1.9rem;
+    background-image: var(--gw-employer-image);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.gw-mark-commbank { --gw-employer-image: url("/images/employers/commbank.svg"); }
+.gw-mark-readinow { --gw-employer-image: url("/images/employers/readinow.webp"); }
+.gw-mark-pointsbet { --gw-employer-image: url("/images/employers/pointsbet.webp"); }
+.gw-mark-big-ant-studios { --gw-employer-image: url("/images/employers/big-ant-studios.webp"); }
+.gw-mark-marketron { --gw-employer-image: url("/images/employers/marketron.webp"); }
+.gw-mark-aws { --gw-employer-image: url("/images/employers/aws.svg"); }
+.gw-mark-microsoft { --gw-employer-image: url("/images/employers/microsoft.svg"); }
+.gw-mark-monash-university { --gw-employer-image: url("/images/employers/monash-university.webp"); }
+.gw-mark-sensor-dynamics { --gw-employer-image: url("/images/employers/sensor-dynamics.webp"); }
+.gw-mark-infinite-interactive { --gw-employer-image: url("/images/employers/infinite-interactive.webp"); }
+.gw-mark-krome-studios { --gw-employer-image: url("/images/employers/krome-studios.webp"); }
+
+.md-typeset .nd-timeline .gw-earlier-logos {
+    gap: 0.45rem;
+    margin: 0.65rem 0 0;
+}
+
+.md-typeset .nd-timeline .gw-earlier-logos .nd-timeline__logo {
+    padding: 0;
+}
 
 .md-typeset .nd-timeline h3 {
     margin: 0;
