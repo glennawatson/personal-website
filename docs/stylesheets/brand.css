@@ -359,28 +359,6 @@ body {
     }
 }
 
-.md-typeset .gw-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin: 0 0 1.1rem;
-    padding: 0.3rem 0.8rem 0.3rem 0.35rem;
-    border: 1px solid var(--gw-line);
-    border-radius: 999px;
-    background: var(--gw-panel);
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.85rem;
-}
-
-.md-typeset .gw-eyebrow strong {
-    padding: 0.1rem 0.55rem;
-    border: 1px solid color-mix(in srgb, var(--gw-blue) 45%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--gw-blue) 12%, transparent);
-    color: var(--gw-blue);
-    font-weight: 600;
-}
-
 .md-typeset .gw-hero h1 {
     margin: 0 0 0.9rem;
     font-size: clamp(2.5rem, 6vw, 4rem);
@@ -722,6 +700,12 @@ body {
     background-size: contain;
 }
 
+.md-typeset .nd-pill > .gw-employer-mark {
+    flex: none;
+    width: 1em;
+    height: 1em;
+}
+
 .gw-mark-commbank { --gw-employer-image: url("/images/employers/commbank.svg"); }
 .gw-mark-readinow { --gw-employer-image: url("/images/employers/readinow.webp"); }
 .gw-mark-pointsbet { --gw-employer-image: url("/images/employers/pointsbet.webp"); }
@@ -848,8 +832,6 @@ body {
 
 /* Phones: smaller headings that wrap long words, and two stats per row. */
 @media screen and (max-width: 44.9375em) {
-    .md-typeset .gw-eyebrow { border-radius: var(--gw-radius-lg); }
-
     .md-typeset h1 {
         font-size: 2rem;
         line-height: 1.15;

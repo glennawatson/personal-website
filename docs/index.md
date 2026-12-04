@@ -11,15 +11,13 @@ hide:
 <section class="gw-hero">
 <div>
 
-**Now** Staff Software Engineer at Commonwealth Bank
-{: .gw-eyebrow }
-
 # Glenn Watson
 
-I build the software other developers build on. I am a **Microsoft MVP**, an **ex-Microsoft and ex-AWS** engineer, and the lead maintainer of **ReactiveUI**. Packages I maintain have been downloaded more than **<span data-stat="nuget-total-words">570 million</span> times**.
+I build the software other developers build on. At **Commonwealth Bank**, I'm a **Staff Software Engineer** building tools for financial crime investigations. I'm also a **Microsoft MVP**, an **ex-Microsoft and ex-AWS** engineer, and the lead maintainer of **ReactiveUI**. Packages I maintain have been downloaded more than **<span data-stat="nuget-total-words">570 million</span> times**.
 {: .gw-lede }
 
 /// pills
+- [[]{ .gw-employer-mark .gw-mark-commbank aria-hidden=true } CommBank **Staff Software Engineer**](/about/#commonwealth-bank-staff-software-engineer)
 - [:material-microsoft:{ .gw-c-microsoft } Microsoft MVP **since 2019**](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
 - [:material-lightning-bolt:{ .gw-c-rx } ReactiveUI **lead maintainer**](https://github.com/reactiveui)
 - [:material-cube:{ .gw-c-nuget } NuGet **[570M+]{ data-stat="nuget-total" } downloads**](https://www.nuget.org/profiles/glennawatson)
