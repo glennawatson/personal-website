@@ -7,44 +7,36 @@ hide:
   - toc
 ---
 
-<div class="gw-landing">
-<section class="gw-hero">
-<div>
-
-**Now** Staff Software Engineer at Commonwealth Bank
-{: .gw-eyebrow }
-
+////// container
+    attributes: .gw-landing
+//// hero
+    attributes: .gw-hero
+    image: /images/glenn-watson.webp
+    image-alt: Cartoon portrait of Glenn Watson
+    image-size: 460
+    image-srcset: /images/glenn-watson-320.webp 320w, /images/glenn-watson.webp 460w
+    image-sizes: (min-width: 60em) 18rem, 70vw
+    actions:
+      - [:material-linkedin: Connect on LinkedIn](https://www.linkedin.com/in/glennawatson/)
+      - [:material-github: GitHub](https://github.com/glennawatson)
+      - [My career](/about/)
+    media-pills:
+      - :material-map-marker: Melbourne, Australia { .gw-pill--quiet }
+      - ![Pride flag](/images/pride.svg) { .gw-pill--quiet .gw-pill--icon .gw-pill--pride title="Pride" }
+      - ![Neurodiversity infinity symbol](/images/neurodiversity.svg) { .gw-pill--quiet .gw-pill--icon .gw-pill--neurodiversity title="Neurodiversity" }
 # Glenn Watson
 
-I build the software other developers build on. I am a **Microsoft MVP**, an **ex-Microsoft and ex-AWS** engineer, and the lead maintainer of **ReactiveUI**. Packages I maintain have been downloaded more than **<span data-stat="nuget-total-words">570 million</span> times**.
+I build the software other developers build on. At **Commonwealth Bank**, I'm a **Staff Software Engineer** building tools for financial crime investigations. I'm also a **Microsoft MVP**, an **ex-Microsoft and ex-AWS** engineer, and the lead maintainer of **ReactiveUI**. Packages I maintain have been downloaded more than **[570 million]{ data-stat="nuget-total-words" } times**.
 {: .gw-lede }
 
 /// pills
+- [![](/images/employers/commbank.svg) CommBank **Staff Software Engineer**](/about/#commonwealth-bank-staff-software-engineer)
 - [:material-microsoft:{ .gw-c-microsoft } Microsoft MVP **since 2019**](https://mvp.microsoft.com/en-US/PublicProfile/5001321)
 - [:material-lightning-bolt:{ .gw-c-rx } ReactiveUI **lead maintainer**](https://github.com/reactiveui)
 - [:material-cube:{ .gw-c-nuget } NuGet **[570M+]{ data-stat="nuget-total" } downloads**](https://www.nuget.org/profiles/glennawatson)
 - [:material-star:{ .gw-c-star } GitHub **[24.4k]{ data-stat="stars-total:reactiveui" } stars**](https://github.com/orgs/reactiveui/repositories?sort=stargazers)
 ///
-
-/// buttons
-- [:material-linkedin: Connect on LinkedIn](https://www.linkedin.com/in/glennawatson/)
-- [:material-github: GitHub](https://github.com/glennawatson)
-- [My career](/about/)
-///
-
-</div>
-<div class="gw-portrait">
-
-![Cartoon portrait of Glenn Watson](/images/glenn-watson.webp){ width="460" height="460" srcset="/images/glenn-watson-320.webp 320w, /images/glenn-watson.webp 460w" sizes="(min-width: 60em) 18rem, 70vw" fetchpriority="high" }
-
-/// pills
-- :material-map-marker: Melbourne, Australia { .gw-pill--quiet }
-- []{ .gw-identity-icon .gw-identity-pride } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Pride flag" title="Pride" }
-- []{ .gw-identity-icon .gw-identity-neurodiversity } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Neurodiversity infinity symbol" title="Neurodiversity" }
-///
-
-</div>
-</section>
+////
 
 /// stats
 - **570M+**{ data-stat="nuget-total" } NuGet downloads of the packages I maintain
@@ -53,8 +45,8 @@ I build the software other developers build on. I am a **Microsoft MVP**, an **e
 - **20 years** Shipping software, from Halo 5 tools to banking
 ///
 
-<section class="gw-section">
-
+///// section
+    attributes: .gw-section
 Right now
 {: .gw-kicker }
 
@@ -62,7 +54,8 @@ Right now
 
 //// cards
 /// card | Commonwealth Bank
-    icon: []{ .gw-employer-mark .gw-mark-commbank aria-hidden=true }
+    icon-image: /images/employers/commbank.svg
+    icon-size: 30
     attributes: .gw-card--feature
     pills:
       - Agentic AI
@@ -72,9 +65,10 @@ My work spans cloud services and agentic AI for financial crime investigations. 
 ///
 ////
 
-</section>
-<section class="gw-section">
+/////
 
+///// section
+    attributes: .gw-section
 What I do
 {: .gw-kicker }
 
@@ -105,9 +99,10 @@ I lead the ReactiveUI family of libraries, run its releases and build system, an
 ///
 ////
 
-</section>
-<section class="gw-section">
+/////
 
+///// section
+    attributes: .gw-section
 Open source
 {: .gw-kicker }
 
@@ -245,9 +240,10 @@ Agent skills for C# and .NET: performance, async, TUnit, Roslyn analysis and ver
 
 ////
 
-</section>
-<section class="gw-section">
+/////
 
+///// section
+    attributes: .gw-section
 Writing
 {: .gw-kicker }
 
@@ -277,9 +273,10 @@ Sign data with SignedCms, add a trusted timestamp and verify both in .NET.
 
 ////
 
-</section>
-<section class="gw-cta">
+/////
 
+//// section
+    attributes: .gw-cta
 ## Keep in touch
 
 I enjoy hearing what other developers are building and swapping notes on what we're learning.
@@ -290,5 +287,5 @@ I enjoy hearing what other developers are building and swapping notes on what we
 - [:material-heart-outline: Sponsor my work](https://github.com/sponsors/glennawatson)
 ///
 
-</section>
-</div>
+////
+//////

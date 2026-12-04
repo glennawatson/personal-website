@@ -28,14 +28,16 @@ I am a software engineer from Melbourne, Australia. I have shipped software for 
 
 ///// timeline
 /// entry | Commonwealth Bank · Staff Software Engineer
-    logo: []{ .gw-employer-mark .gw-mark-commbank aria-hidden=true }
+    logo-image: /images/employers/commbank.svg
+    logo-size: 30
     when: February 2026 to present · Melbourne
     attributes: .gw-now
 I guide technical design across teams, with work spanning AWS services, APIs and agentic AI. I helped redesign an investigations service, automated deployments with GitHub Actions and coordinated risk and security reviews to prepare it for production.
 ///
 
 /// entry | ReadiNow · Senior Software Engineer
-    logo: []{ .gw-employer-mark .gw-mark-readinow aria-hidden=true }
+    logo-image: /images/employers/readinow.webp
+    logo-size: 30
     when: 2025 · Melbourne
 Backend modernisation for an enterprise no-code AI platform for governance, risk and compliance.
 
@@ -45,19 +47,22 @@ Backend modernisation for an enterprise no-code AI platform for governance, risk
 ///
 
 /// entry | PointsBet · Senior Software Engineer
-    logo: []{ .gw-employer-mark .gw-mark-pointsbet aria-hidden=true }
+    logo-image: /images/employers/pointsbet.webp
+    logo-size: 30
     when: 2024 to 2025 · Melbourne
 Brought .NET analyzers into a microservices platform and mentored junior developers.
 ///
 
 /// entry | Big Ant Studios · Senior Cloud Engineer
-    logo: []{ .gw-employer-mark .gw-mark-big-ant-studios aria-hidden=true }
+    logo-image: /images/employers/big-ant-studios.webp
+    logo-size: 30
     when: 2024 · Melbourne
 Rewrote core platform infrastructure with Redis caching and better Amazon RDS indexing. Moved Lambda functions to minimal APIs with source generation, cutting start times from 10 to 15 seconds down to about 200 ms, and moved to ARM to save cost.
 ///
 
 /// entry | Marketron · Senior Software Engineer
-    logo: []{ .gw-employer-mark .gw-mark-marketron aria-hidden=true }
+    logo-image: /images/employers/marketron.webp
+    logo-size: 30
     when: 2023 to 2024
 Modernised a Blazor marketing product, cut query times by 40% with analyzers, and led an AI-assisted conversion of a VB.NET business layer to C#. I open-sourced a Roslyn and OpenAI tool that writes API documentation comments.
 ///
@@ -69,7 +74,8 @@ Modernised a Blazor marketing product, cut query times by 40% with analyzers, an
 ///
 
 /// entry | Amazon Web Services · Software Engineer II
-    logo: []{ .gw-employer-mark .gw-mark-aws aria-hidden=true }
+    logo-image: /images/employers/aws.svg
+    logo-size: 30
     when: 2018 to 2019 · Seattle
 Built a content submission tool for game artists on S3, DynamoDB, Lambda and SQS. Created a tool that generates CloudFormation templates from .NET attributes, which the AWS C# team adopted. Worked on Prime Video content classification.
 ///
@@ -81,7 +87,8 @@ Robotics and automation. An airport boarding gate app with 80 ms queries, a bag 
 ///
 
 /// entry | Microsoft · Software Engineer II
-    logo: []{ .gw-employer-mark .gw-mark-microsoft aria-hidden=true }
+    logo-image: /images/employers/microsoft.svg
+    logo-size: 30
     when: 2013 to 2015 · Seattle
 Built WPF 3D design tools for Halo 5 to replace an MFC C++ app, wrote the C++/CLI bridge to the engine, and introduced the team to ReactiveUI.
 ///
@@ -93,10 +100,10 @@ Monash University (simulator programmer and teaching associate), Sensor Dynamics
 
 /// pills
     attributes: .gw-earlier-logos aria-hidden=true
-- []{ .gw-employer-mark .gw-mark-monash-university } { .nd-timeline__logo title="Monash University" }
-- []{ .gw-employer-mark .gw-mark-sensor-dynamics } { .nd-timeline__logo title="Sensor Dynamics" }
-- []{ .gw-employer-mark .gw-mark-infinite-interactive } { .nd-timeline__logo title="Infinite Interactive" }
-- []{ .gw-employer-mark .gw-mark-krome-studios } { .nd-timeline__logo title="Krome Studios" }
+- ![](/images/employers/monash-university.webp) { .nd-timeline__logo title="Monash University" }
+- ![](/images/employers/sensor-dynamics.webp) { .nd-timeline__logo title="Sensor Dynamics" }
+- ![](/images/employers/infinite-interactive.webp) { .nd-timeline__logo title="Infinite Interactive" }
+- ![](/images/employers/krome-studios.webp) { .nd-timeline__logo title="Krome Studios" }
 ///
 ////
 /////
@@ -135,6 +142,6 @@ I hold a private pilot licence (2022) and an instrument rating (2024). I studied
 
 /// pills
 - :material-map-marker: Melbourne, Australia { .gw-pill--quiet }
-- []{ .gw-identity-icon .gw-identity-pride } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Pride flag" title="Pride" }
-- []{ .gw-identity-icon .gw-identity-neurodiversity } { .gw-pill--quiet .gw-pill--icon role=img aria-label="Neurodiversity infinity symbol" title="Neurodiversity" }
+- ![Pride flag](/images/pride.svg) { .gw-pill--quiet .gw-pill--icon .gw-pill--pride title="Pride" }
+- ![Neurodiversity infinity symbol](/images/neurodiversity.svg) { .gw-pill--quiet .gw-pill--icon .gw-pill--neurodiversity title="Neurodiversity" }
 ///
