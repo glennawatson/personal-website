@@ -27,7 +27,7 @@
     </When>
     <Otherwise>
       <ItemGroup>
-        <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
       </ItemGroup>
     </Otherwise>
   </Choose>
