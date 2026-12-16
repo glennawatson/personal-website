@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET Environment
-        uses: glennawatson/actions-common/.github/actions/dotnet-environment@1bf0875ecbbdbeda4606dfb1806e5470fda83952 # main
+        uses: glennawatson/actions-common/.github/actions/dotnet-environment@88ca583211f2f90e8b1bd879c99bc439e32b213f # main
         with:
           stamp-version: 'false'
 
@@ -47,7 +47,7 @@ jobs:
 
       - name: Open the pull request
         id: pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ steps.app-token.outputs.token }}
           branch: automation/update-stats
