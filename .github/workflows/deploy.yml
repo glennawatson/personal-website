@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET Environment
-        uses: glennawatson/actions-common/.github/actions/dotnet-environment@3a04520511385d0788bf26ae71b4dc27c71ca95d # main
+        uses: glennawatson/actions-common/.github/actions/dotnet-environment@cb2fe3a85afafe17752a1ad002bd37690911a8d5 # main
         with:
           stamp-version: 'false'
 
@@ -59,5 +59,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           # renovate: datasource=npm depName=wrangler
-          wranglerVersion: '4.173.1'
+          wranglerVersion: '4.174.0'
           command: pages deploy site --project-name=glennwatson --branch=main
