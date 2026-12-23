@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET Environment
-        uses: glennawatson/actions-common/.github/actions/dotnet-environment@b51ee383e537ca9cde9c636d35e96b5be66e7d9a # main
+        uses: glennawatson/actions-common/.github/actions/dotnet-environment@591a40eeae256b5766431a23856f0dd5b62d8e35 # main
         with:
           stamp-version: 'false'
 
