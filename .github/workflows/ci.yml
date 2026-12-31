@@ -23,7 +23,7 @@ jobs:
       contents: read
       actions: write
       pull-requests: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@3b982d5c63727f5901ee856402d4c146a7d4b660 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-setup-and-build.yml@a345de730ba836caab6ee21f70d9257fab5b3e8b # main
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET Environment
-        uses: glennawatson/actions-common/.github/actions/dotnet-environment@3b982d5c63727f5901ee856402d4c146a7d4b660 # main
+        uses: glennawatson/actions-common/.github/actions/dotnet-environment@a345de730ba836caab6ee21f70d9257fab5b3e8b # main
         with:
           stamp-version: 'false'
 
@@ -59,7 +59,7 @@ jobs:
       actions: read
       packages: read
       security-events: write
-    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@3b982d5c63727f5901ee856402d4c146a7d4b660 # main
+    uses: glennawatson/actions-common/.github/workflows/workflow-common-codeql.yml@a345de730ba836caab6ee21f70d9257fab5b3e8b # main
     with:
       # The site builder is a file-based app with no solution. Its #:include files build with it.
       srcFolder: '.'
